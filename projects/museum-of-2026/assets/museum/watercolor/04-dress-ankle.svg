@@ -1,0 +1,191 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" width="900" height="1200">
+  <defs>
+    <!-- Gentle hand-drawn pen wobble for authentic pen-and-watercolor feel -->
+    <filter id="pen-wobble" x="-4%" y="-4%" width="108%" height="108%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="3" seed="7" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="wc-soft" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" seed="14" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <!-- Dark navy blue & crisp white horizontal watercolor stripe pattern -->
+    <pattern id="navy-stripes" width="900" height="36" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="900" height="36" fill="#fcfaf5"/>
+      <path d="M0 10 Q150 8 300 11 T600 9 T900 11 L900 25 Q750 27 600 24 T300 26 T0 24 Z" fill="#1e3559" opacity="0.9"/>
+      <path d="M0 13 Q200 11 450 14 T900 12 L900 21 Q650 23 450 20 T0 22 Z" fill="#172a48" opacity="0.45"/>
+    </pattern>
+
+    <!-- Slightly angled sleeve stripe patterns -->
+    <pattern id="sleeve-stripes-L" width="200" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)">
+      <rect x="0" y="0" width="200" height="30" fill="#fcfaf5"/>
+      <path d="M0 8 Q50 6 100 9 T200 8 L200 20 Q150 22 100 19 T0 20 Z" fill="#1e3559" opacity="0.9"/>
+    </pattern>
+    <pattern id="sleeve-stripes-R" width="200" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate(14)">
+      <rect x="0" y="0" width="200" height="30" fill="#fcfaf5"/>
+      <path d="M0 8 Q50 6 100 9 T200 8 L200 20 Q150 22 100 19 T0 20 Z" fill="#1e3559" opacity="0.9"/>
+    </pattern>
+
+    <!-- Soft watercolor pleat shading overlay for the long ankle-length skirt -->
+    <linearGradient id="skirt-shade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#12213b" stop-opacity="0.28"/>
+      <stop offset="12%" stop-color="#ffffff" stop-opacity="0.06"/>
+      <stop offset="22%" stop-color="#12213b" stop-opacity="0.2"/>
+      <stop offset="34%" stop-color="#ffffff" stop-opacity="0.1"/>
+      <stop offset="48%" stop-color="#12213b" stop-opacity="0.14"/>
+      <stop offset="62%" stop-color="#ffffff" stop-opacity="0.08"/>
+      <stop offset="76%" stop-color="#12213b" stop-opacity="0.22"/>
+      <stop offset="88%" stop-color="#ffffff" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#12213b" stop-opacity="0.3"/>
+    </linearGradient>
+
+    <linearGradient id="bodice-shade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#13233d" stop-opacity="0.22"/>
+      <stop offset="24%" stop-color="#ffffff" stop-opacity="0.08"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.12"/>
+      <stop offset="76%" stop-color="#ffffff" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#13233d" stop-opacity="0.24"/>
+    </linearGradient>
+
+    <linearGradient id="collar-wash" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f2ece0"/>
+    </linearGradient>
+
+    <linearGradient id="neck-inside" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d7cfbf"/>
+      <stop offset="100%" stop-color="#ebe4d6"/>
+    </linearGradient>
+
+    <linearGradient id="sash-wash" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#243f6b"/>
+      <stop offset="55%" stop-color="#1b3154"/>
+      <stop offset="100%" stop-color="#132440"/>
+    </linearGradient>
+
+    <radialGradient id="floor-shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2c3547" stop-opacity="0.14"/>
+      <stop offset="65%" stop-color="#2c3547" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#2c3547" stop-opacity="0"/>
+    </radialGradient>
+
+    <clipPath id="clip-skirt">
+      <path d="M 332 456 C 296 588, 250 778, 214 1034 C 248 1054, 294 1044, 338 1058 C 386 1072, 424 1054, 450 1056 C 476 1054, 514 1072, 562 1058 C 606 1044, 652 1054, 686 1034 C 650 778, 604 588, 568 456 Z"/>
+    </clipPath>
+    <clipPath id="clip-bodice">
+      <path d="M 326 176 L 380 144 C 414 166, 486 166, 520 144 L 574 176 C 584 252, 580 356, 568 442 L 332 442 C 320 356, 316 252, 326 176 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Pure flat white background for seamless multiply blending -->
+  <rect width="900" height="1200" fill="#ffffff"/>
+
+  <!-- Subtle soft ground shadow below the ankle hem -->
+  <ellipse cx="450" cy="1086" rx="236" ry="22" fill="url(#floor-shadow)"/>
+
+  <g filter="url(#pen-wobble)">
+    <!-- Back neckline shadow inside collar -->
+    <path d="M 378 144 C 406 130, 494 130, 522 144 C 508 192, 392 192, 378 144 Z" fill="url(#neck-inside)" stroke="#4c3b2e" stroke-width="2.4" stroke-linejoin="round"/>
+
+    <!-- Back hem shadow peaking behind front pleats -->
+    <path d="M 244 1038 C 330 1068, 570 1068, 656 1038 L 638 1018 L 262 1018 Z" fill="#172844" opacity="0.28"/>
+
+    <!-- Left Puff Short Sleeve -->
+    <g>
+      <path d="M 328 176 C 282 184, 240 232, 232 292 C 238 318, 266 340, 304 346 L 328 296 Z" fill="url(#sleeve-stripes-L)" stroke="#4c3b2e" stroke-width="2.8" stroke-linejoin="round"/>
+      <path d="M 328 176 C 282 184, 240 232, 232 292 C 238 318, 266 340, 304 346 L 328 296 Z" fill="#12213b" opacity="0.1"/>
+      <!-- Sleeve cuff -->
+      <path d="M 232 290 C 254 316, 282 326, 312 326 L 304 346 C 272 344, 244 328, 230 304 Z" fill="#faf6ee" stroke="#4c3b2e" stroke-width="2.4" stroke-linejoin="round"/>
+      <!-- Soft gather lines at shoulder -->
+      <path d="M 314 190 C 296 208, 284 226, 276 244 M 322 204 C 310 222, 302 238, 296 254" fill="none" stroke="#4c3b2e" stroke-width="1.6" stroke-opacity="0.55" stroke-linecap="round"/>
+    </g>
+
+    <!-- Right Puff Short Sleeve -->
+    <g>
+      <path d="M 572 176 C 618 184, 660 232, 668 292 C 662 318, 634 340, 596 346 L 572 296 Z" fill="url(#sleeve-stripes-R)" stroke="#4c3b2e" stroke-width="2.8" stroke-linejoin="round"/>
+      <path d="M 572 176 C 618 184, 660 232, 668 292 C 662 318, 634 340, 596 346 L 572 296 Z" fill="#12213b" opacity="0.12"/>
+      <!-- Sleeve cuff -->
+      <path d="M 668 290 C 646 316, 618 326, 588 326 L 596 346 C 628 344, 656 328, 670 304 Z" fill="#faf6ee" stroke="#4c3b2e" stroke-width="2.4" stroke-linejoin="round"/>
+      <!-- Soft gather lines at shoulder -->
+      <path d="M 586 190 C 604 208, 616 226, 624 244 M 578 204 C 590 222, 598 238, 604 254" fill="none" stroke="#4c3b2e" stroke-width="1.6" stroke-opacity="0.55" stroke-linecap="round"/>
+    </g>
+
+    <!-- Long Flowing Ankle-Length Striped Skirt -->
+    <g>
+      <path d="M 332 456 C 296 588, 250 778, 214 1034 C 248 1054, 294 1044, 338 1058 C 386 1072, 424 1054, 450 1056 C 476 1054, 514 1072, 562 1058 C 606 1044, 652 1054, 686 1034 C 650 778, 604 588, 568 456 Z" fill="url(#navy-stripes)"/>
+      <!-- Watercolor fold shading inside skirt -->
+      <g clip-path="url(#clip-skirt)">
+        <rect x="200" y="450" width="500" height="630" fill="url(#skirt-shade)"/>
+        <!-- Subtle vertical pleat shadow washes -->
+        <path d="M 360 456 C 336 630, 304 840, 286 1048" fill="none" stroke="#101f36" stroke-width="18" stroke-opacity="0.1"/>
+        <path d="M 412 456 C 402 640, 392 848, 384 1062" fill="none" stroke="#101f36" stroke-width="16" stroke-opacity="0.09"/>
+        <path d="M 488 456 C 498 640, 508 848, 516 1062" fill="none" stroke="#101f36" stroke-width="16" stroke-opacity="0.09"/>
+        <path d="M 540 456 C 564 630, 596 840, 614 1048" fill="none" stroke="#101f36" stroke-width="18" stroke-opacity="0.11"/>
+        <!-- Gentle watercolor wash near hem -->
+        <rect x="200" y="960" width="500" height="120" fill="#172b4a" opacity="0.08"/>
+      </g>
+      <!-- Ink outline + crisp delicate hand-drawn skirt folds -->
+      <path d="M 332 456 C 296 588, 250 778, 214 1034 C 248 1054, 294 1044, 338 1058 C 386 1072, 424 1054, 450 1056 C 476 1054, 514 1072, 562 1058 C 606 1044, 652 1054, 686 1034 C 650 778, 604 588, 568 456 Z" fill="none" stroke="#4c3b2e" stroke-width="3" stroke-linejoin="round"/>
+      <!-- Pleat ink creases -->
+      <path d="M 358 468 C 338 628, 312 830, 294 1044" fill="none" stroke="#4c3b2e" stroke-width="1.8" stroke-opacity="0.58" stroke-linecap="round"/>
+      <path d="M 408 468 C 398 640, 390 842, 386 1056" fill="none" stroke="#4c3b2e" stroke-width="1.7" stroke-opacity="0.52" stroke-linecap="round"/>
+      <path d="M 450 472 C 450 644, 450 848, 450 1050" fill="none" stroke="#4c3b2e" stroke-width="1.5" stroke-opacity="0.38" stroke-linecap="round"/>
+      <path d="M 492 468 C 502 640, 510 842, 514 1056" fill="none" stroke="#4c3b2e" stroke-width="1.7" stroke-opacity="0.52" stroke-linecap="round"/>
+      <path d="M 542 468 C 562 628, 588 830, 606 1044" fill="none" stroke="#4c3b2e" stroke-width="1.8" stroke-opacity="0.58" stroke-linecap="round"/>
+      <!-- Fine hem stitching line -->
+      <path d="M 222 1024 C 254 1040, 296 1034, 340 1046 C 386 1060, 424 1044, 450 1046 C 476 1044, 514 1060, 560 1046 C 604 1034, 646 1040, 678 1024" fill="none" stroke="#4c3b2e" stroke-width="1.2" stroke-opacity="0.4" stroke-dasharray="6 5"/>
+    </g>
+
+    <!-- Fitted Striped Bodice -->
+    <g>
+      <path d="M 326 176 L 380 144 C 414 166, 486 166, 520 144 L 574 176 C 584 252, 580 356, 568 442 L 332 442 C 320 356, 316 252, 326 176 Z" fill="url(#navy-stripes)"/>
+      <g clip-path="url(#clip-bodice)">
+        <rect x="310" y="140" width="280" height="310" fill="url(#bodice-shade)"/>
+      </g>
+      <path d="M 326 176 L 380 144 C 414 166, 486 166, 520 144 L 574 176 C 584 252, 580 356, 568 442 L 332 442 C 320 356, 316 252, 326 176 Z" fill="none" stroke="#4c3b2e" stroke-width="2.9" stroke-linejoin="round"/>
+      <!-- Soft waist darts -->
+      <path d="M 382 438 C 384 402, 386 376, 392 356 M 518 438 C 516 402, 514 376, 508 356" fill="none" stroke="#4c3b2e" stroke-width="1.5" stroke-opacity="0.45" stroke-linecap="round"/>
+
+      <!-- Upper Front Placket (ONLY top section, holding 3 buttons!) -->
+      <path d="M 434 196 H 466 V 338 Q 466 346 458 346 H 442 Q 434 346 434 338 Z" fill="#faf7f0" fill-opacity="0.92" stroke="#4c3b2e" stroke-width="2" stroke-linejoin="round"/>
+      <line x1="450" y1="202" x2="450" y2="342" stroke="#4c3b2e" stroke-width="1" stroke-opacity="0.25"/>
+
+      <!-- EXACTLY 3 Upper Pearl Buttons -->
+      <!-- Button 1 (top) -->
+      <circle cx="450" cy="236" r="8.5" fill="#fffdf8" stroke="#4c3b2e" stroke-width="2.1"/>
+      <circle cx="448" cy="234" r="3" fill="#ffffff" opacity="0.9"/>
+      <circle cx="448" cy="236.5" r="1.2" fill="#4c3b2e"/><circle cx="452" cy="236.5" r="1.2" fill="#4c3b2e"/>
+      <!-- Button 2 (middle) -->
+      <circle cx="450" cy="278" r="8.5" fill="#fffdf8" stroke="#4c3b2e" stroke-width="2.1"/>
+      <circle cx="448" cy="276" r="3" fill="#ffffff" opacity="0.9"/>
+      <circle cx="448" cy="278.5" r="1.2" fill="#4c3b2e"/><circle cx="452" cy="278.5" r="1.2" fill="#4c3b2e"/>
+      <!-- Button 3 (lower upper-placket) -->
+      <circle cx="450" cy="320" r="8.5" fill="#fffdf8" stroke="#4c3b2e" stroke-width="2.1"/>
+      <circle cx="448" cy="318" r="3" fill="#ffffff" opacity="0.9"/>
+      <circle cx="448" cy="320.5" r="1.2" fill="#4c3b2e"/><circle cx="452" cy="320.5" r="1.2" fill="#4c3b2e"/>
+    </g>
+
+    <!-- Crisp White Peter Pan Collar -->
+    <g>
+      <path d="M 380 144 C 354 166, 356 212, 396 220 C 424 226, 444 212, 450 198 C 422 192, 396 174, 380 144 Z" fill="url(#collar-wash)" stroke="#4c3b2e" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M 520 144 C 546 166, 544 212, 504 220 C 476 226, 456 212, 450 198 C 478 192, 504 174, 520 144 Z" fill="url(#collar-wash)" stroke="#4c3b2e" stroke-width="2.6" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Matching Dark Navy Waist Ribbon Belt & Cute Bow -->
+    <g>
+      <!-- Waistband -->
+      <path d="M 330 436 C 390 448, 510 448, 570 436 L 572 462 C 510 474, 390 474, 328 462 Z" fill="url(#sash-wash)" stroke="#3d2f24" stroke-width="2.4" stroke-linejoin="round"/>
+      <!-- Hanging ribbon tails -->
+      <path d="M 442 464 C 426 516, 412 566, 404 612 L 428 598 C 436 558, 444 512, 450 470 Z" fill="url(#sash-wash)" stroke="#3d2f24" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M 458 464 C 474 516, 488 566, 496 612 L 472 598 C 464 558, 456 512, 450 470 Z" fill="url(#sash-wash)" stroke="#3d2f24" stroke-width="2.2" stroke-linejoin="round"/>
+      <!-- Bow loops -->
+      <path d="M 442 456 C 402 434, 376 458, 382 480 C 388 500, 422 490, 444 468 Z" fill="#254270" stroke="#3d2f24" stroke-width="2.3" stroke-linejoin="round"/>
+      <path d="M 458 456 C 498 434, 524 458, 518 480 C 512 500, 478 490, 456 468 Z" fill="#254270" stroke="#3d2f24" stroke-width="2.3" stroke-linejoin="round"/>
+      <!-- Bow center knot -->
+      <rect x="438" y="446" width="24" height="26" rx="9" fill="#1b3154" stroke="#3d2f24" stroke-width="2.3"/>
+      <!-- Tiny highlight lines on bow -->
+      <path d="M 398 468 C 410 462, 424 462, 434 464 M 502 468 C 490 462, 476 462, 466 464" fill="none" stroke="#8aa8d6" stroke-width="1.6" stroke-opacity="0.55" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>
