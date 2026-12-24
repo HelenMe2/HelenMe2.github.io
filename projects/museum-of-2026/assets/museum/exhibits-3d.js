@@ -1464,178 +1464,13 @@
     };
   }
 
-  /* 6: EARS, PIERCED — Cute 3D Smiley Emoji Face with 2 Sculpted 3D Pierced Ears (no 360° spin!) */
-  function buildEars(gl, S) {
-    // Warm cheerful 3D clay-emoji face texture (rosy cheeks + cute smile)
-    const emojiTex = S.tex(512, 512, (ctx, w, h) => {
-      const g = ctx.createRadialGradient(w * 0.46, h * 0.38, 30, w * 0.5, h * 0.5, w * 0.52);
-      g.addColorStop(0, '#ffe378');
-      g.addColorStop(0.55, '#ffd04d');
-      g.addColorStop(1, '#f4b532');
-      ctx.fillStyle = g;
-      ctx.fillRect(0, 0, w, h);
-
-      // Front face centered at u = 0.5 (x = 256)
-      const cx = w * 0.5, cy = h * 0.52;
-      // Warm rosy emoji cheek blushes
-      const blush = (bx, by) => {
-        const bg = ctx.createRadialGradient(bx, by, 4, bx, by, 38);
-        bg.addColorStop(0, 'rgba(244, 118, 96, 0.56)');
-        bg.addColorStop(1, 'rgba(244, 118, 96, 0)');
-        ctx.fillStyle = bg;
-        ctx.beginPath(); ctx.arc(bx, by, 38, 0, Math.PI * 2); ctx.fill();
-      };
-      blush(cx - 72, cy + 28);
-      blush(cx + 72, cy + 28);
-
-      // Happy confident smiling mouth curve
-      ctx.strokeStyle = '#5c361a';
-      ctx.lineWidth = 10;
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.arc(cx, cy + 16, 44, 0.22 * Math.PI, 0.78 * Math.PI);
-      ctx.stroke();
-
-      // Gentle happy eyebrows
-      ctx.lineWidth = 6.5;
-      ctx.beginPath();
-      ctx.arc(cx - 46, cy - 34, 24, 1.15 * Math.PI, 1.85 * Math.PI);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.arc(cx + 46, cy - 34, 24, 1.15 * Math.PI, 1.85 * Math.PI);
-      ctx.stroke();
-    });
-
-    const root = S.addGroup({ pos: [0, 0.04, 0] });
-
-    // Big cheerful glossy 3D Emoji Head
-    S.add(Geo.sphere(0.84, 0.82, 0.76, 36, 28), {
-      parent: root, rot: [0, Math.PI, 0], tex: emojiTex, spec: 0.36, shininess: 36
-    });
-    // Sculpted 3D glossy dark eyes + sparkle highlight dots on the emoji
-    [-0.29, 0.29].forEach(ex => {
-      S.add(Geo.sphere(0.092, 0.115, 0.06, 18, 14), {
-        parent: root, pos: [ex, 0.09, 0.725], rot: [0, ex > 0 ? 0.28 : -0.28, 0],
-        color: '#3a2212', spec: 0.9, shininess: 92
-      });
-      S.add(Geo.sphere(0.032, 0.032, 0.022, 12, 10), {
-        parent: root, pos: [ex - 0.028, 0.14, 0.778], color: '#ffffff', emissive: '#999999', spec: 0.9
-      });
-    });
-
-    // TWO REALISTIC-CUTE SCULPTED 3D HUMAN EARS beside the big emoji face!
-    const earOuter = '#f2c3a4';
-    const earRim = '#f7d2b8';
-    const earShadow = '#d69978';
-    const goldCol = '#f2c14e';
-
-    function buildAnatomicalEar(side) {
-      const eg = S.addGroup({
-        parent: root,
-        pos: [side * 0.94, 0.0, -0.02],
-        rot: [0, -side * 0.22, -side * 0.06]
-      });
-
-      // Upper rounded pinna (slightly wider at top, tapering naturally toward lobe)
-      S.add(Geo.sphere(0.24, 0.36, 0.12, 22, 16), {
-        parent: eg, pos: [side * 0.02, 0.07, -0.02], color: earOuter, spec: 0.18, shininess: 20
-      });
-      // Natural curved C-shaped outer helix rim wrapping top -> outer side -> lobe!
-      const helixPts = [];
-      for (let i = 0; i <= 18; i++) {
-        const t = i / 18;
-        // curves from inner-top (-0.10, 0.34) over crown (0.14, 0.42) down outer edge (0.24, 0.06) to lobe (0.04, -0.34)
-        const ang = (0.85 - t * 1.45) * Math.PI;
-        const rx = 0.23 * (1 - t * 0.18);
-        const ry = 0.39;
-        helixPts.push([
-          side * (0.02 + Math.cos(ang) * rx),
-          0.04 + Math.sin(ang) * ry,
-          0.035 + Math.sin(t * Math.PI) * 0.03
-        ]);
-      }
-      S.add(Geo.tube(helixPts, t => 0.056 - t * 0.012, 12), {
-        parent: eg, color: earRim, spec: 0.22, shininess: 24
-      });
-
-      // Inner antihelix curve (gives unmistakable ear anatomy!)
-      const antiPts = [];
-      for (let i = 0; i <= 12; i++) {
-        const t = i / 12;
-        const ang = (0.52 - t * 1.05) * Math.PI;
-        antiPts.push([
-          side * (-0.01 + Math.cos(ang) * 0.13),
-          0.03 + Math.sin(ang) * 0.23,
-          0.065
-        ]);
-      }
-      S.add(Geo.tube(antiPts, 0.036, 10), {
-        parent: eg, color: earOuter, spec: 0.18
-      });
-
-      // Cupped inner concha hollow (warm ear depth shadow)
-      S.add(Geo.sphere(0.11, 0.16, 0.065, 16, 12), {
-        parent: eg, pos: [-side * 0.06, -0.04, 0.068], color: earShadow, spec: 0.08
-      });
-      // Little tragus flap facing the cheek
-      S.add(Geo.sphere(0.055, 0.078, 0.055, 12, 10), {
-        parent: eg, pos: [-side * 0.14, -0.09, 0.085], color: earRim, spec: 0.16
-      });
-      // Soft plump rounded earlobe
-      S.add(Geo.sphere(0.145, 0.155, 0.105, 18, 14), {
-        parent: eg, pos: [side * 0.0, -0.31, 0.02], color: earOuter, spec: 0.18
-      });
-
-      if (side === -1) {
-        // LEFT EAR: sparkling gold FLAT piercing (upper flat cartilage) + gold STUD (earlobe)
-        S.add(Geo.sphere(0.056, 0.056, 0.036, 16, 12), {
-          parent: eg, pos: [-0.05, 0.22, 0.125], color: goldCol, emissive: '#543808', spec: 0.98, shininess: 96
-        });
-        S.add(Geo.sphere(0.054, 0.054, 0.036, 16, 12), {
-          parent: eg, pos: [-0.01, -0.33, 0.12], color: goldCol, emissive: '#543808', spec: 0.98, shininess: 96
-        });
-      } else {
-        // RIGHT EAR: delicate gold HOOP + second gold STUD on earlobe!
-        S.add(Geo.torus(0.092, 0.022, 24, 10), {
-          parent: eg, pos: [-0.02, -0.40, 0.04], rot: [0, 0.62, 0],
-          color: goldCol, emissive: '#4c3206', spec: 0.98, shininess: 96
-        });
-        S.add(Geo.sphere(0.050, 0.050, 0.034, 16, 12), {
-          parent: eg, pos: [0.09, -0.29, 0.118], color: goldCol, emissive: '#543808', spec: 0.98, shininess: 96
-        });
-      }
-      return eg;
-    }
-
-    buildAnatomicalEar(-1);
-    buildAnatomicalEar(1);
-
-    const sparkles = [
-      { pos: [-1.10, 0.34, 0.22], ph: 0 },
-      { pos: [-1.02, -0.36, 0.22], ph: 1.7 },
-      { pos: [1.08, -0.38, 0.24], ph: 3.0 },
-      { pos: [1.14, -0.18, 0.22], ph: 4.4 }
-    ];
-
+  /* 6: EARS, PIERCED — Rendered via crisp HTML/CSS Living 3D Girl Bust showcase (works on file:// & http://) */
+  function buildEars() {
     return {
       isScene: false,
       noSpin: true,
-      camDist: 4.15,
-      camY: 0.10,
-      targetY: 0.02,
-      bg: [0, 0, 0, 0],
-      update(t) {
-        // Friendly subtle nod & cheerful sway (never flips around!)
-        root.pos[1] = 0.04 + Math.sin(t * 1.8) * 0.045;
-        root.rot[2] = Math.sin(t * 1.15) * 0.05;
-        root.rot[1] = Math.sin(t * 0.85) * 0.14;
-      },
-      particles(t, push) {
-        sparkles.forEach(sp => {
-          const glow = 0.35 + 0.65 * Math.pow(Math.max(0, Math.sin(t * 2.8 + sp.ph)), 3);
-          push(sp.pos[0], sp.pos[1] + Math.sin(t * 1.5 + sp.ph) * 0.03, sp.pos[2], 1.0, 0.94, 0.62, glow, 0.26 * glow);
-        });
-      }
+      isLivingBust: true,
+      bg: [0, 0, 0, 0]
     };
   }
 
@@ -2423,6 +2258,7 @@
     let yaw = 0;
     let pitch = 0.08;
     let spinSpeed = 0;
+    let smile = 0;
     let hover = false;
     let dragging = false;
     let activeIndex = -1;
@@ -2441,6 +2277,7 @@
     }
 
     function load(index) {
+      if (current && current.cleanup) current.cleanup();
       if (sceneHelper) { sceneHelper.destroy(); sceneHelper = null; }
       current = null;
       activeIndex = index;
@@ -2449,6 +2286,7 @@
       yaw = 0;
       pitch = 0.08;
       spinSpeed = 0;
+      smile = 0;
       const builder = BUILDERS[index];
       if (!builder) return null;
       sceneHelper = createSceneHelpers(gl);
@@ -2645,6 +2483,8 @@
         raf = 0;
         hover = false;
         dragging = false;
+        smile = 0;
+        if (current && current.cleanup) current.cleanup();
         if (sceneHelper) { sceneHelper.destroy(); sceneHelper = null; }
         current = null;
       },
