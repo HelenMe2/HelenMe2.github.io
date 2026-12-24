@@ -446,6 +446,166 @@ button:focus-visible {
   opacity: 1;
 }
 
+.text-link-btn {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   Certifications Card & Lightbox
+   ========================================================================== */
+
+.cert-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px 30px;
+  transition:
+    border-color var(--transition),
+    box-shadow var(--transition);
+}
+
+.cert-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: 0 10px 30px rgba(23, 23, 23, 0.04);
+}
+
+.cert-header {
+  margin-bottom: 20px;
+}
+
+.cert-meta {
+  margin: 0 0 8px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.cert-title {
+  margin: 0 0 6px;
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.cert-id {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+  opacity: 0.85;
+  word-break: break-all;
+}
+
+.cert-media {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.cert-thumb {
+  appearance: none;
+  padding: 0;
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: zoom-in;
+  background-color: var(--surface-subtle);
+  aspect-ratio: 4 / 3;
+  transition:
+    border-color var(--transition),
+    transform var(--transition);
+}
+
+.cert-thumb:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+.cert-thumb img {
+  width: 100%;
+  height: 100%;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cert-thumb:hover img {
+  transform: scale(1.02);
+}
+
+.cert-thumb-doc {
+  background-color: #ffffff;
+}
+
+.cert-thumb-doc img {
+  object-fit: contain;
+}
+
+.cert-thumb-photo img {
+  object-fit: cover;
+  object-position: center 58%;
+}
+
+/* Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  background-color: rgba(23, 23, 23, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.lightbox[hidden] {
+  display: none;
+}
+
+.lightbox-img {
+  max-width: min(960px, 92vw);
+  max-height: 86vh;
+  width: auto;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+  background-color: #ffffff;
+}
+
+.lightbox-close {
+  position: fixed;
+  top: 20px;
+  right: 24px;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background-color: rgba(23, 23, 23, 0.65);
+  color: #faf9f6;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--transition), border-color var(--transition);
+}
+
+.lightbox-close:hover {
+  background-color: rgba(23, 23, 23, 0.92);
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
 .coming-soon-note {
   margin: 24px 0 0;
   font-size: 0.92rem;
@@ -692,8 +852,13 @@ button:focus-visible {
     gap: 16px;
   }
 
-  .project-card {
+  .project-card,
+  .cert-card {
     padding: 22px;
+  }
+
+  .cert-media {
+    grid-template-columns: 1fr;
   }
 
   .contact-row {

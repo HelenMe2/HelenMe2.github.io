@@ -84,4 +84,51 @@
   if (yearEl) {
     yearEl.textContent = String(Math.max(2026, new Date().getFullYear()));
   }
+
+  // 5. Lightbox modal for certificates & photos
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImg = document.getElementById("lightbox-img");
+  const lightboxClose = document.getElementById("lightbox-close");
+  const lightboxTriggers = document.querySelectorAll("[data-lightbox-src]");
+
+  if (lightbox && lightboxImg && lightboxClose && lightboxTriggers.length) {
+    let lastTrigger = null;
+
+    const openLightbox = (src, alt, trigger) => {
+      lastTrigger = trigger;
+      lightboxImg.src = src;
+      lightboxImg.alt = alt || "";
+      lightbox.hidden = false;
+      document.body.style.overflow = "hidden";
+      lightboxClose.focus();
+    };
+
+    const closeLightbox = () => {
+      lightbox.hidden = true;
+      lightboxImg.src = "";
+      document.body.style.overflow = "";
+      if (lastTrigger) {
+        lastTrigger.focus();
+        lastTrigger = null;
+      }
+    };
+
+    lightboxTriggers.forEach((trigger) => {
+      trigger.addEventListener("click", () => {
+        openLightbox(
+          trigger.getAttribute("data-lightbox-src"),
+          trigger.getAttribute("data-lightbox-alt"),
+          trigger
+        );
+      });
+    });
+
+    lightboxClose.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox) closeLightbox();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !lightbox.hidden) closeLightbox();
+    });
+  }
 })();

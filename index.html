@@ -40,6 +40,7 @@
       <nav class="site-nav" aria-label="Primary">
         <a href="#about">About</a>
         <a href="#work">Work</a>
+        <a href="#certifications">Certifications</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
@@ -142,6 +143,74 @@
       </div>
     </section>
 
+    <!-- Certifications Section -->
+    <section id="certifications" class="section container">
+      <div class="section-grid reveal">
+        <div class="section-label">
+          <h2>Certifications</h2>
+        </div>
+
+        <div class="section-body">
+          <article class="cert-card">
+            <div class="cert-header">
+              <p class="cert-meta">AMD AI Academy · Dec 19, 2026 – Dec 19, 2028</p>
+              <h3 class="cert-title">AMD ROCm™ Certified Associate</h3>
+              <p class="cert-id">ID: dc80b9c8-bce0-4c2e-888f-62f82cb8090f</p>
+            </div>
+
+            <div class="cert-media">
+              <button
+                type="button"
+                class="cert-thumb cert-thumb-doc"
+                data-lightbox-src="certificates/amd-rocm-certificate.jpg"
+                data-lightbox-alt="AMD ROCm Certified Associate Certificate presented to Aixin DENG"
+                aria-label="View AMD ROCm Certified Associate certificate larger"
+              >
+                <img
+                  src="certificates/amd-rocm-certificate.jpg"
+                  alt="AMD ROCm Certified Associate Certificate presented to Aixin DENG"
+                  loading="lazy"
+                />
+              </button>
+
+              <button
+                type="button"
+                class="cert-thumb cert-thumb-photo"
+                data-lightbox-src="certificates/amd-rocm-trophy.jpg"
+                data-lightbox-alt="AMD ROCm Certified Associate crystal trophy"
+                aria-label="View AMD ROCm Certified Associate crystal trophy larger"
+              >
+                <img
+                  src="certificates/amd-rocm-trophy.jpg"
+                  alt="AMD ROCm Certified Associate crystal trophy"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+
+            <div class="project-links">
+              <button
+                type="button"
+                class="text-link text-link-btn"
+                data-lightbox-src="certificates/amd-rocm-certificate.jpg"
+                data-lightbox-alt="AMD ROCm Certified Associate Certificate presented to Aixin DENG"
+              >
+                View certificate <span aria-hidden="true">→</span>
+              </button>
+              <a
+                class="text-link text-link-subtle"
+                href="certificates/amd-rocm-certificate.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Open PDF <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- Contact Section -->
     <section id="contact" class="section container">
       <div class="section-grid reveal">
@@ -200,6 +269,14 @@
       <a class="back-to-top" href="#top">Top <span aria-hidden="true">↑</span></a>
     </div>
   </footer>
+
+  <!-- Lightbox Modal for Certificate / Trophy Images -->
+  <div class="lightbox" id="lightbox" hidden aria-modal="true" role="dialog" aria-label="Image preview">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close preview">
+      &times;
+    </button>
+    <img class="lightbox-img" id="lightbox-img" src="" alt="" />
+  </div>
 
   <script src="script.js"></script>
 </body>
