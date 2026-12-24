@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Heart — The Museum of 2026</title>
 <meta name="description" content="Heart: twelve objects from one year, drawn from memory in ink. The heart opens into the whole year, then separates onto a wall.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23e0f6fe'/%3E%3Ctext x='16' y='24' font-family='Georgia,serif' font-size='18' fill='%23c4493b' text-anchor='middle'%3E%E2%99%A5%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23e0f6fe'/%3E%3Ctext x='16' y='24' font-family='Georgia,serif' font-size='18' fill='%230000FF' text-anchor='middle'%3E%E2%99%A5%3C/text%3E%3C/svg%3E">
 <style>
 /* =========================================================================
    THE MUSEUM OF 2026
@@ -199,7 +199,7 @@ button { font: inherit; color: inherit; }
   font-size: 14px;
   line-height: 1;
   padding-top: 1px;
-  color: var(--accent);
+  color: #0000FF;
 }
 .brand-text {
   font-family: var(--serif);
@@ -386,7 +386,7 @@ button { font: inherit; color: inherit; }
   cursor: pointer;
   transform-origin: 50% 56%;
   animation: heartbeat 1.05s ease-in-out infinite;
-  filter: drop-shadow(0 26px 48px rgba(154, 52, 42, 0.22));
+  filter: drop-shadow(0 26px 48px rgba(0, 0, 255, 0.22));
   transition: transform 980ms cubic-bezier(0.32, 0.02, 0.22, 1), opacity 540ms ease-out 340ms;
 }
 .heart.is-pounding { animation-duration: 0.62s; }
@@ -397,12 +397,12 @@ button { font: inherit; color: inherit; }
   height: 100%;
   overflow: visible;
 }
-.heart-shape { fill: var(--accent); }
+.heart-shape { fill: #0000FF; }
 .heart-shape-line {
   fill: none;
-  stroke: color-mix(in srgb, var(--accent) 62%, #2a0f08);
+  stroke: #0000cc;
   stroke-width: 1.1;
-  stroke-opacity: 0.55;
+  stroke-opacity: 0.45;
 }
 .heart-inner {
   position: absolute;
@@ -513,17 +513,18 @@ button { font: inherit; color: inherit; }
 }
 .scene-stage {
   position: relative;
-  width: min(92vw, calc(86vh * 1.2));
-  aspect-ratio: 6 / 5;
-  background: #f8f2e6;
+  width: min(92vw, calc(82vh * 1.7778));
+  aspect-ratio: 16 / 9;
+  background: #d8eeff;
   border: 6px solid #ffffff;
-  border-radius: 6px;
-  box-shadow: 0 28px 68px rgba(32, 76, 108, 0.16), 0 2px 10px rgba(32, 76, 108, 0.06);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 28px 68px rgba(18, 68, 138, 0.18), 0 2px 10px rgba(18, 68, 138, 0.08);
   cursor: pointer;
   outline: none;
   user-select: none;
   -webkit-user-select: none;
-  transform: scale(0.82);
+  transform: scale(0.84);
   opacity: 0;
   transition: transform 940ms cubic-bezier(0.18, 0.86, 0.24, 1), opacity 640ms ease;
 }
@@ -532,68 +533,111 @@ button { font: inherit; color: inherit; }
   opacity: 1;
 }
 .scene-stage:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid #0000FF;
   outline-offset: 8px;
 }
-.scene-room,
-.scene-over {
+/* Gentle passing-breeze motion across the whole panorama + overlays */
+.scene-breeze-plane {
   position: absolute;
   inset: 0;
-  display: block;
+  transform-origin: 50% 62%;
+  animation: breezeSway 11s ease-in-out infinite;
+  will-change: transform;
+}
+.scene-panorama {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-}
-.scene-room { z-index: 0; filter: url(#ink-roughen); }
-.scene-over { z-index: 6; pointer-events: none; }
-.so {
-  position: absolute;
-  z-index: 2;
-  transform: rotate(var(--rot, 0deg));
-  transform-origin: 50% 88%;
-}
-.so.so-blend {
-  mix-blend-mode: multiply;
-}
-.so img {
+  object-fit: cover;
   display: block;
-  width: 100%;
-  height: auto;
-  filter: contrast(1.03) saturate(1.05);
   pointer-events: none;
   -webkit-user-drag: none;
+  transition: opacity 420ms ease, filter 420ms ease;
 }
-.so-frame img,
-.so-paper img {
-  mix-blend-mode: multiply;
+.scene-sheen {
+  position: absolute;
+  inset: -12% -40%;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    108deg,
+    rgba(255, 255, 255, 0) 24%,
+    rgba(232, 247, 255, 0.22) 44%,
+    rgba(255, 255, 255, 0.30) 50%,
+    rgba(220, 242, 255, 0.16) 58%,
+    rgba(255, 255, 255, 0) 76%
+  );
+  animation: breezeSheen 9.5s ease-in-out infinite;
 }
-.fairy-bulb {
-  animation: fairyGlow 3.6s ease-in-out infinite alternate;
+.scene-breeze {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
-.fairy-bulb:nth-child(2n) { animation-delay: 1.1s; }
-.fairy-bulb:nth-child(3n) { animation-delay: 2.1s; }
-@keyframes fairyGlow {
-  from { opacity: 0.62; }
-  to { opacity: 1; }
+.breeze-wisp {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.72);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-dasharray: 180 960;
+  stroke-dashoffset: 220;
+  filter: drop-shadow(0 0 4px rgba(190, 232, 255, 0.75));
+  animation: breezeWisp var(--wd, 7.6s) ease-in-out var(--wl, 0s) infinite;
 }
-.so-frame {
-  display: block;
-  padding: 3%;
-  background: #fbf6ea;
-  border: 1.5px solid rgba(27, 26, 23, 0.55);
-  box-shadow: 0 12px 24px rgba(80, 60, 35, 0.12);
+.breeze-petal {
+  animation: breezePetal var(--pd, 9.2s) linear var(--pl, 0s) infinite;
+  transform-box: fill-box;
+  transform-origin: center;
 }
-.so-frame img { width: 100%; }
-.so-paper {
-  background: #fdf9f0;
-  padding: 2%;
-  border: 1px solid rgba(27, 26, 23, 0.16);
-  box-shadow: 0 14px 22px rgba(70, 50, 30, 0.13);
+.breeze-glint {
+  animation: waterShimmer var(--gd, 4.2s) ease-in-out var(--gl, 0s) infinite;
 }
-.so-paper img { width: 100%; }
-.scene.is-outlining .scene-room,
-.scene.is-outlining .scene-over {
-  opacity: 0.36;
-  transition: opacity 420ms ease;
+@keyframes breezeSway {
+  0%, 100% { transform: scale(1.016) translate3d(-0.35%, 0.12%, 0) rotate(-0.18deg); }
+  35% { transform: scale(1.024) translate3d(0.42%, -0.18%, 0) rotate(0.22deg); }
+  70% { transform: scale(1.019) translate3d(0.15%, 0.16%, 0) rotate(-0.08deg); }
+}
+@keyframes breezeSheen {
+  0% { transform: translateX(-34%) skewX(-10deg); opacity: 0.12; }
+  45% { opacity: 0.75; }
+  100% { transform: translateX(36%) skewX(-10deg); opacity: 0.10; }
+}
+@keyframes breezeWisp {
+  0% { stroke-dashoffset: 320; opacity: 0; }
+  18% { opacity: 0.78; }
+  65% { opacity: 0.52; }
+  100% { stroke-dashoffset: -860; opacity: 0; }
+}
+@keyframes breezePetal {
+  0% { transform: translate(-48px, -12px) rotate(0deg); opacity: 0; }
+  14% { opacity: 0.88; }
+  52% { transform: translate(160px, 24px) rotate(135deg); opacity: 0.82; }
+  86% { opacity: 0.65; }
+  100% { transform: translate(340px, 6px) rotate(260deg); opacity: 0; }
+}
+@keyframes waterShimmer {
+  0%, 100% { opacity: 0.16; transform: translateX(0px); }
+  50% { opacity: 0.68; transform: translateX(6px); }
+}
+.so {
+  position: absolute;
+  z-index: 4;
+  transform: rotate(var(--rot, 0deg));
+  transform-origin: 50% 50%;
+  pointer-events: none;
+}
+.scene.is-outlining .scene-panorama {
+  opacity: 0.42;
+  filter: saturate(0.85);
+}
+.scene.is-outlining .scene-breeze,
+.scene.is-outlining .scene-sheen {
+  opacity: 0.18;
+  transition: opacity 360ms ease;
 }
 .scene.is-outlining .scene-chrome,
 .scene.is-outlining .scene-hint {
@@ -602,34 +646,39 @@ button { font: inherit; color: inherit; }
 }
 .scene.is-outlining .so {
   transition: transform 420ms var(--ease);
-  transform: rotate(var(--rot, 0deg)) scale(1.045);
+  transform: rotate(var(--rot, 0deg)) scale(1.035);
 }
 .so-outline {
   position: absolute;
-  inset: -4%;
-  width: 108%;
-  height: 108%;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
   z-index: 4;
   overflow: visible;
 }
 .so-outline path {
-  fill: color-mix(in srgb, var(--accent) 6%, transparent);
-  stroke: var(--accent);
-  stroke-width: 2.2;
+  fill: rgba(0, 0, 255, 0.08);
+  stroke: #0000FF;
+  stroke-width: 2.5;
   stroke-linecap: round;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
-  stroke-dasharray: 104;
-  stroke-dashoffset: 104;
-  filter: url(#ink-roughen);
-  animation: drawOutline 460ms cubic-bezier(0.35, 0, 0.22, 1) forwards;
+  stroke-dasharray: 2400;
+  stroke-dashoffset: 2400;
+  filter: drop-shadow(0 0 6px rgba(0, 0, 255, 0.36));
+}
+.scene.is-outlining .so-outline path {
+  animation: drawOutline 560ms cubic-bezier(0.32, 0.02, 0.22, 1) forwards;
   animation-delay: var(--od, 0ms);
 }
 @keyframes drawOutline {
-  0% { stroke-dashoffset: 104; fill-opacity: 0; }
-  75% { fill-opacity: 0.7; }
+  0% { stroke-dashoffset: 2400; fill-opacity: 0; }
+  75% { fill-opacity: 0.72; }
   100% { stroke-dashoffset: 0; fill-opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene-breeze-plane, .scene-sheen, .breeze-wisp, .breeze-petal, .breeze-glint { animation: none; }
 }
 .scene.is-leaving {
   opacity: 0;
@@ -667,9 +716,10 @@ button { font: inherit; color: inherit; }
 }
 .fly-item.is-flying {
   padding: 10%;
-  background: #fbf6ea;
-  border-color: var(--rule);
-  box-shadow: 0 18px 34px -22px rgba(30, 24, 14, 0.35);
+  background: var(--fly-bg, #ecf7ff);
+  border-color: rgba(48, 118, 206, 0.20);
+  border-radius: 6px;
+  box-shadow: 0 18px 34px -22px rgba(24, 82, 162, 0.26);
 }
 .fly-item img {
   display: block;
@@ -809,7 +859,7 @@ button { font: inherit; color: inherit; }
   align-items: center;
   gap: 10px;
   padding: 10px 22px;
-  border: 1px solid color-mix(in srgb, var(--accent) 48%, var(--rule));
+  border: 1px solid rgba(0, 0, 255, 0.34);
   border-radius: 999px;
   background: var(--paper-2);
   cursor: pointer;
@@ -818,17 +868,17 @@ button { font: inherit; color: inherit; }
   letter-spacing: 0.055em;
   text-transform: uppercase;
   color: var(--ink);
-  box-shadow: 0 10px 26px -18px rgba(110, 45, 28, 0.45);
+  box-shadow: 0 10px 26px -18px rgba(0, 0, 255, 0.38);
   transition: transform 320ms var(--ease), border-color 220ms, background-color 220ms, box-shadow 320ms var(--ease);
 }
 .fold-btn:hover {
   transform: translateY(-2px);
-  border-color: var(--accent);
-  box-shadow: 0 20px 36px -22px rgba(110, 45, 28, 0.62);
+  border-color: #0000FF;
+  box-shadow: 0 20px 36px -22px rgba(0, 0, 255, 0.48);
 }
-.fold-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.fold-btn:focus-visible { outline: 2px solid #0000FF; outline-offset: 4px; }
 .fold-btn-heart {
-  color: var(--accent);
+  color: #0000FF;
   font-size: 15px;
   line-height: 1;
   display: inline-block;
@@ -862,21 +912,22 @@ button { font: inherit; color: inherit; }
   position: relative;
   display: block;
   padding: clamp(7px, 0.8vw, 11px);
-  background: #ffffff;
-  border: 1px solid rgba(28, 46, 61, 0.12);
-  border-radius: 6px;
+  background: linear-gradient(155deg, #fbfdff 0%, #f0f9ff 100%);
+  border: 1px solid rgba(46, 114, 196, 0.16);
+  border-radius: 8px;
   box-shadow:
-    0 2px 6px rgba(32, 74, 104, 0.06),
-    0 22px 42px -28px rgba(32, 74, 104, 0.34);
-  transition: transform 620ms var(--ease), box-shadow 620ms var(--ease);
+    0 2px 6px rgba(32, 88, 158, 0.06),
+    0 22px 42px -28px rgba(26, 84, 162, 0.28);
+  transition: transform 620ms var(--ease), box-shadow 620ms var(--ease), border-color 320ms ease;
   will-change: transform;
 }
 .plate:hover .plate-frame,
 .plate:focus-visible .plate-frame {
   transform: translateY(-7px);
+  border-color: rgba(0, 68, 232, 0.34);
   box-shadow:
-    0 4px 10px rgba(32, 74, 104, 0.08),
-    0 34px 56px -34px rgba(32, 74, 104, 0.44);
+    0 4px 12px rgba(32, 88, 158, 0.10),
+    0 34px 56px -32px rgba(18, 76, 184, 0.36);
 }
 
 .plate-art {
@@ -884,8 +935,8 @@ button { font: inherit; color: inherit; }
   display: block;
   aspect-ratio: 4 / 5;
   overflow: hidden;
-  background: #ffffff;
-  border-radius: 3px;
+  background: var(--plate-bg, #ecf7ff);
+  border-radius: 4px;
 }
 .plate-art img,
 .plate-art .wash {
@@ -913,8 +964,8 @@ button { font: inherit; color: inherit; }
   inset: -9%;
   z-index: 0;
   pointer-events: none;
-  opacity: 0.14;
-  filter: blur(22px) saturate(1.06);
+  opacity: 0.07;
+  filter: blur(22px) saturate(1.04);
   mix-blend-mode: multiply;
   background:
     radial-gradient(36% 30% at 31% 31%, var(--w1) 0 26%, transparent 68%),
@@ -923,7 +974,7 @@ button { font: inherit; color: inherit; }
   transition: opacity 700ms var(--ease);
 }
 .plate:hover .art-aura,
-.art-hold.is-live .art-aura { opacity: 0.3; }
+.art-hold.is-live .art-aura { opacity: 0.16; }
 [data-lights="night"] .art-aura { mix-blend-mode: screen; opacity: 0.1; }
 [data-lights="night"] .plate:hover .art-aura,
 [data-lights="night"] .art-hold.is-live .art-aura { opacity: 0.2; }
@@ -938,13 +989,13 @@ button { font: inherit; color: inherit; }
   place-items: center;
   width: 34px;
   height: 34px;
-  border: 1px solid color-mix(in srgb, var(--accent) 58%, transparent);
-  background: color-mix(in srgb, #fbf6ea 38%, transparent);
-  color: var(--accent);
+  border: 1px solid rgba(0, 62, 224, 0.44);
+  background: rgba(232, 246, 255, 0.72);
+  color: #0b44d6;
   font-family: var(--serif);
   font-size: 10.5px;
   letter-spacing: 0.02em;
-  opacity: 0.72;
+  opacity: 0.78;
   pointer-events: none;
 }
 
@@ -954,7 +1005,7 @@ button { font: inherit; color: inherit; }
     radial-gradient(40% 44% at 72% 64%, var(--w2) 0 36%, color-mix(in srgb, var(--w2) 30%, transparent) 56%, transparent 74%),
     radial-gradient(30% 28% at 56% 84%, var(--w3) 0 40%, transparent 72%),
     radial-gradient(24% 22% at 53% 48%, color-mix(in srgb, var(--w1) 60%, var(--w3)) 0 42%, transparent 76%),
-    #fbf6ea;
+    var(--plate-bg, #d6eeff);
 }
 
 .plate-art::after,
@@ -965,7 +1016,7 @@ button { font: inherit; color: inherit; }
   z-index: 3;
   pointer-events: none;
   background-image: var(--noise);
-  opacity: 0.14;
+  opacity: 0.12;
   mix-blend-mode: multiply;
 }
 .plate-art::before,
@@ -975,7 +1026,7 @@ button { font: inherit; color: inherit; }
   inset: 0;
   z-index: 2;
   pointer-events: none;
-  box-shadow: inset 0 0 48px rgba(58, 42, 22, 0.16);
+  box-shadow: inset 0 0 40px rgba(42, 112, 198, 0.07);
 }
 
 .plate-plaque {
@@ -1175,6 +1226,91 @@ button { font: inherit; color: inherit; }
   height: 100%;
   position: relative;
   z-index: 2;
+}
+.exhibit-3d-canvas[hidden] { display: none; }
+.exhibit-bust {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  perspective: 920px;
+}
+.exhibit-bust[hidden] { display: none; }
+.ex-bust-card {
+  position: relative;
+  height: 100%;
+  max-width: 100%;
+  aspect-ratio: 3 / 4;
+  animation: bustFloat 4.2s ease-in-out infinite;
+}
+.ex-bust-tilt {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform: rotateX(var(--bust-rx, 0deg)) rotateY(var(--bust-ry, 0deg)) translateY(0px) rotateZ(0deg) scale(1);
+  transition: transform 420ms cubic-bezier(0.22, 0.85, 0.3, 1);
+  will-change: transform;
+}
+.exhibit-stage.is-smiling .ex-bust-tilt {
+  transform: rotateX(var(--bust-rx, 0deg)) rotateY(var(--bust-ry, 0deg)) translateY(-6px) rotateZ(1.6deg) scale(1.032);
+}
+.ex-bust-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: fill;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 18px 26px rgba(32, 64, 96, 0.14));
+}
+.ex-bust-smile {
+  opacity: 0;
+  transition: opacity 420ms cubic-bezier(0.22, 0.85, 0.3, 1);
+}
+.exhibit-stage.is-smiling .ex-bust-smile {
+  opacity: 1;
+}
+.ex-bust-sparkles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.ex-bust-sp {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--s, 22px);
+  height: var(--s, 22px);
+  transform: translate(-50%, -50%);
+  color: #ffffff;
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.98)) drop-shadow(0 0 9px rgba(120, 200, 255, 0.85));
+  animation: earSparkle var(--dur, 2.4s) ease-in-out var(--del, 0s) infinite;
+  transition: filter 320ms ease;
+}
+.exhibit-stage.is-smiling .ex-bust-sp {
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 1)) drop-shadow(0 0 14px rgba(100, 190, 255, 0.98));
+  animation-duration: calc(var(--dur, 2.4s) * 0.72);
+}
+.ex-bust-sp svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+@keyframes bustFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+@keyframes earSparkle {
+  0%, 100% { opacity: 0.42; transform: translate(-50%, -50%) scale(0.76) rotate(0deg); }
+  48% { opacity: 1; transform: translate(-50%, -50%) scale(1.26) rotate(18deg); }
+  74% { opacity: 0.56; transform: translate(-50%, -50%) scale(0.86) rotate(32deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ex-bust-card, .ex-bust-sp { animation: none; }
 }
 .exhibit-stage.is-scene .exhibit-pedestal {
   display: none;
@@ -1677,7 +1813,7 @@ button { font: inherit; color: inherit; }
   transform: scale(0.24);
   opacity: 0;
   cursor: pointer;
-  filter: drop-shadow(0 28px 54px rgba(110, 45, 28, 0.24));
+  filter: drop-shadow(0 28px 54px rgba(0, 0, 255, 0.24));
   transition: transform 820ms cubic-bezier(0.2, 0.9, 0.28, 1.06), opacity 520ms ease;
 }
 .finale.is-live .finale-heart {
@@ -1768,7 +1904,8 @@ button { font: inherit; color: inherit; }
   z-index: 98;
   pointer-events: none;
   font-size: var(--ps, 18px);
-  color: var(--pc, #fbf4e6);
+  color: var(--pc, #0000FF);
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.85);
   transform: translate(-50%, -50%);
   animation: popHeartRise 1100ms cubic-bezier(0.2, 0.7, 0.25, 1) forwards;
 }
@@ -1790,7 +1927,7 @@ button { font: inherit; color: inherit; }
   top: var(--y);
   width: var(--s);
   height: var(--s);
-  color: var(--c, var(--accent));
+  color: var(--c, #0000FF);
   opacity: 0;
   transform: translate(-50%, -50%) rotate(var(--r, 0deg)) scale(0.4);
   transition: opacity 700ms ease var(--delay, 250ms), transform 700ms var(--ease) var(--delay, 250ms);
@@ -1989,285 +2126,57 @@ button { font: inherit; color: inherit; }
 </main>
 
 <!-- ================================ THE YEAR ================================= -->
-<section class="scene" id="scene" hidden aria-label="Heart — the year in one room">
+<section class="scene" id="scene" hidden aria-label="Heart — 2026 in one picture">
   <div class="scene-stage" id="scene-stage" role="button" tabindex="0"
-       aria-label="Twelve objects gathered in one cozy room. Click to collect my museum exhibits.">
-    <svg class="scene-room" viewBox="0 0 1200 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-      <defs>
-        <linearGradient id="scene-wall" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#fbf3e4"></stop>
-          <stop offset=".62" stop-color="#f3e7d1"></stop>
-          <stop offset="1" stop-color="#e8d8bc"></stop>
-        </linearGradient>
-        <linearGradient id="scene-floor" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#dfcaa8"></stop>
-          <stop offset=".55" stop-color="#d5bb94"></stop>
-          <stop offset="1" stop-color="#c9ac82"></stop>
-        </linearGradient>
-        <linearGradient id="scene-sunbeam" x1="1" y1="0.1" x2="0.15" y2="0.95">
-          <stop offset="0" stop-color="#fff4d2" stop-opacity=".46"></stop>
-          <stop offset=".55" stop-color="#ffecc0" stop-opacity=".20"></stop>
-          <stop offset="1" stop-color="#ffecc0" stop-opacity="0"></stop>
-        </linearGradient>
-        <radialGradient id="lamp-glow" cx="50%" cy="50%" r="50%">
-          <stop offset="0" stop-color="#ffdfa0" stop-opacity=".55"></stop>
-          <stop offset=".5" stop-color="#f7c97c" stop-opacity=".18"></stop>
-          <stop offset="1" stop-color="#f7c97c" stop-opacity="0"></stop>
-        </radialGradient>
-        <linearGradient id="scene-glass" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#e4eaf0"></stop>
-          <stop offset=".55" stop-color="#edf0f3"></stop>
-          <stop offset="1" stop-color="#f3ede4"></stop>
-        </linearGradient>
-        <linearGradient id="curtain-L" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stop-color="#e5d5bc"></stop>
-          <stop offset=".5" stop-color="#f3e8d5"></stop>
-          <stop offset="1" stop-color="#e0ceb1"></stop>
-        </linearGradient>
-        <linearGradient id="desk-top" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#dfbe91"></stop>
-          <stop offset="1" stop-color="#c9a374"></stop>
-        </linearGradient>
-        <linearGradient id="desk-front" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#c79f6f"></stop>
-          <stop offset="1" stop-color="#b48a5b"></stop>
-        </linearGradient>
-      </defs>
+       aria-label="Twelve exhibits gathered in one watercolor panorama. Click to collect my museum exhibits.">
+    <div class="scene-breeze-plane">
+      <img class="scene-panorama" id="scene-panorama" src="assets/museum/watercolor/scene-panorama-2026.jpg"
+           alt="Watercolor panorama gathering all twelve exhibits of 2026" draggable="false">
+      <div class="scene-sheen" aria-hidden="true"></div>
+      <svg class="scene-breeze" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <!-- Delicate passing-breeze wind wisps across sky, harbour, and meadow -->
+        <path class="breeze-wisp" style="--wd:8.2s;--wl:0s" d="M -80 185 C 180 148, 390 218, 660 174 C 910 134, 1180 198, 1660 156"></path>
+        <path class="breeze-wisp" style="--wd:9.4s;--wl:2.2s" d="M -120 358 C 160 326, 440 388, 760 344 C 1060 302, 1340 364, 1680 322"></path>
+        <path class="breeze-wisp" style="--wd:7.4s;--wl:4.1s" d="M -60 562 C 210 524, 480 584, 790 546 C 1100 508, 1380 566, 1660 528"></path>
+        <path class="breeze-wisp" style="--wd:8.8s;--wl:1.4s" d="M -100 726 C 220 698, 520 752, 860 714 C 1160 680, 1400 732, 1680 704"></path>
+        <!-- Soft shimmering water glints rippling gently on Victoria Harbour & willow stream -->
+        <g stroke="rgba(255,255,255,0.72)" stroke-width="2" stroke-linecap="round">
+          <line class="breeze-glint" style="--gd:3.8s;--gl:0s" x1="1150" y1="428" x2="1220" y2="428"></line>
+          <line class="breeze-glint" style="--gd:4.4s;--gl:1.1s" x1="1265" y1="472" x2="1340" y2="472"></line>
+          <line class="breeze-glint" style="--gd:4.1s;--gl:2.3s" x1="1390" y1="510" x2="1475" y2="510"></line>
+          <line class="breeze-glint" style="--gd:3.6s;--gl:0.7s" x1="590" y1="548" x2="646" y2="548"></line>
+          <line class="breeze-glint" style="--gd:4.6s;--gl:1.8s" x1="558" y1="596" x2="618" y2="596"></line>
+        </g>
+        <!-- Tiny wildflower petals & sunlit breeze motes drifting lazily left to right -->
+        <g>
+          <ellipse class="breeze-petal" style="--pd:10.2s;--pl:0s" cx="120" cy="610" rx="5.5" ry="3.2" fill="#ffe4ea" opacity="0.85"></ellipse>
+          <ellipse class="breeze-petal" style="--pd:9.4s;--pl:2.4s" cx="380" cy="480" rx="4.5" ry="2.6" fill="#fff7d6" opacity="0.82"></ellipse>
+          <ellipse class="breeze-petal" style="--pd:11.0s;--pl:4.8s" cx="760" cy="290" rx="5" ry="2.8" fill="#ffffff" opacity="0.78"></ellipse>
+          <ellipse class="breeze-petal" style="--pd:8.8s;--pl:1.3s" cx="960" cy="620" rx="5.2" ry="3" fill="#ffe9b8" opacity="0.84"></ellipse>
+          <ellipse class="breeze-petal" style="--pd:10.6s;--pl:3.7s" cx="520" cy="700" rx="4.6" ry="2.8" fill="#ffd9e2" opacity="0.82"></ellipse>
+          <circle class="breeze-petal" style="--pd:9.8s;--pl:5.5s" cx="240" cy="340" r="2.6" fill="#ffffff" opacity="0.75"></circle>
+          <circle class="breeze-petal" style="--pd:8.4s;--pl:0.8s" cx="1140" cy="390" r="2.8" fill="#e6f5ff" opacity="0.78"></circle>
+        </g>
+      </svg>
 
-      <!-- warm sunlit plastered wall + subtle cream wainscoting trim (decor only, never outlined) -->
-      <rect width="1200" height="1000" fill="url(#scene-wall)"></rect>
-      <ellipse cx="520" cy="270" rx="460" ry="260" fill="#fffaf0" opacity=".46"></ellipse>
-      <rect x="0" y="538" width="1200" height="150" fill="#f3e9d6" opacity=".55"></rect>
-      <line x1="0" y1="538" x2="1200" y2="538" stroke="#876d4f" stroke-opacity=".26" stroke-width="2.2"></line>
-      <line x1="0" y1="544" x2="1200" y2="544" stroke="#fffaf0" stroke-opacity=".65" stroke-width="1.5"></line>
-      <g stroke="#876d4f" stroke-opacity=".14" stroke-width="1.4" fill="none">
-        <rect x="28" y="556" width="190" height="118" rx="4"></rect>
-        <rect x="246" y="556" width="200" height="118" rx="4"></rect>
-        <rect x="954" y="556" width="218" height="118" rx="4"></rect>
-      </g>
-
-      <!-- cozy floating wooden mini-shelf on upper-left wall with books & trailing ivy (decor only) -->
-      <g>
-        <path d="M 38 118 H 242 L 236 130 H 44 Z" fill="#cca678" stroke="#5b4028" stroke-opacity=".46" stroke-width="1.6"></path>
-        <!-- tiny cozy books leaning on shelf -->
-        <rect x="56" y="78" width="16" height="40" rx="2" fill="#c97b63" stroke="#583a2d" stroke-opacity=".5" stroke-width="1.2"></rect>
-        <rect x="74" y="84" width="14" height="34" rx="2" fill="#7d9886" stroke="#425548" stroke-opacity=".5" stroke-width="1.2"></rect>
-        <rect x="90" y="75" width="15" height="43" rx="2" fill="#4f6c8a" stroke="#314254" stroke-opacity=".5" stroke-width="1.2"></rect>
-        <rect x="108" y="86" width="13" height="32" rx="2" transform="rotate(-10 114 102)" fill="#e6c382" stroke="#6c542c" stroke-opacity=".5" stroke-width="1.2"></rect>
-        <!-- cute little cream ceramic pot & trailing pothos ivy -->
-        <path d="M 186 118 L 190 94 H 218 L 222 118 Z" fill="#f5ece0" stroke="#634f3d" stroke-opacity=".5" stroke-width="1.4"></path>
-        <path d="M 204 94 C 194 82, 180 82, 174 90 M 208 94 C 222 86, 238 98, 244 128 C 248 148, 240 168, 246 186" fill="none" stroke="#607d52" stroke-width="2" stroke-linecap="round"></path>
-        <ellipse cx="182" cy="86" rx="7" ry="4.5" transform="rotate(-18 182 86)" fill="#7d9c6c" stroke="#475c3c" stroke-width="1"></ellipse>
-        <ellipse cx="222" cy="89" rx="7" ry="4.5" transform="rotate(20 222 89)" fill="#7d9c6c" stroke="#475c3c" stroke-width="1"></ellipse>
-        <ellipse cx="242" cy="126" rx="6.5" ry="4.2" transform="rotate(55 242 126)" fill="#89a877" stroke="#475c3c" stroke-width="1"></ellipse>
-        <ellipse cx="243" cy="156" rx="6" ry="3.8" transform="rotate(75 243 156)" fill="#759465" stroke="#475c3c" stroke-width="1"></ellipse>
-        <ellipse cx="245" cy="182" rx="5.2" ry="3.5" transform="rotate(82 245 182)" fill="#89a877" stroke="#475c3c" stroke-width="1"></ellipse>
-      </g>
-
-      <!-- delicate fairy lights draped along top wall -->
-      <path d="M 10 38 Q 160 84, 310 46 Q 480 94, 650 48 Q 820 88, 980 42 Q 1100 68, 1190 36" fill="none" stroke="#5b4634" stroke-opacity=".35" stroke-width="1.6"></path>
-      <g class="fairy-lights">
-        <circle class="fairy-bulb" cx="110" cy="58" r="16" fill="url(#lamp-glow)"></circle>
-        <circle class="fairy-bulb" cx="110" cy="58" r="3.4" fill="#ffe6a8" stroke="#b88442" stroke-width=".9"></circle>
-        <circle class="fairy-bulb" cx="220" cy="62" r="16" fill="url(#lamp-glow)"></circle>
-        <circle class="fairy-bulb" cx="220" cy="62" r="3.4" fill="#ffe6a8" stroke="#b88442" stroke-width=".9"></circle>
-        <circle class="fairy-bulb" cx="355" cy="58" r="16" fill="url(#lamp-glow)"></circle>
-        <circle class="fairy-bulb" cx="355" cy="58" r="3.4" fill="#ffe6a8" stroke="#b88442" stroke-width=".9"></circle>
-        <circle class="fairy-bulb" cx="485" cy="72" r="16" fill="url(#lamp-glow)"></circle>
-        <circle class="fairy-bulb" cx="485" cy="72" r="3.4" fill="#ffe6a8" stroke="#b88442" stroke-width=".9"></circle>
-        <circle class="fairy-bulb" cx="615" cy="54" r="16" fill="url(#lamp-glow)"></circle>
-        <circle class="fairy-bulb" cx="615" cy="54" r="3.4" fill="#ffe6a8" stroke="#b88442" stroke-width=".9"></circle>
-        <circle class="fairy-bulb" cx="760" cy="66" r="16" fill="url(#lamp-glow)"></circle>
-        <circle class="fairy-bulb" cx="760" cy="66" r="3.4" fill="#ffe6a8" stroke="#b88442" stroke-width=".9"></circle>
-        <circle class="fairy-bulb" cx="910" cy="54" r="16" fill="url(#lamp-glow)"></circle>
-        <circle class="fairy-bulb" cx="910" cy="54" r="3.4" fill="#ffe6a8" stroke="#b88442" stroke-width=".9"></circle>
-        <circle class="fairy-bulb" cx="1075" cy="50" r="16" fill="url(#lamp-glow)"></circle>
-        <circle class="fairy-bulb" cx="1075" cy="50" r="3.4" fill="#ffe6a8" stroke="#b88442" stroke-width=".9"></circle>
-      </g>
-
-      <!-- warm golden afternoon sunbeam + soft sunlit windowpane glow across floorboards -->
-      <polygon points="880,104 1170,104 680,1000 180,1000" fill="url(#scene-sunbeam)"></polygon>
-
-      <!-- honey-oak wood floorboards + baseboard molding -->
-      <path d="M0 704 C 180 701, 420 706, 680 702 S 1020 705, 1200 702 L1200 1000 L0 1000 Z" fill="url(#scene-floor)"></path>
-      <rect x="0" y="688" width="1200" height="18" fill="#efe2cb" stroke="#5a432d" stroke-opacity=".28" stroke-width="1.5"></rect>
-      <path d="M0 706 H1200" fill="none" stroke="#4a3726" stroke-opacity=".38" stroke-width="2"></path>
-      <path d="M0 760 C 300 758, 700 763, 1200 759 M0 822 C 360 820, 760 824, 1200 821 M0 894 C 340 892, 780 896, 1200 893 M0 960 C 400 958, 820 962, 1200 959" fill="none" stroke="#6c5035" stroke-opacity=".15" stroke-width="1.5"></path>
-      <path d="M180 706 l -28 54 M520 760 l -18 62 M920 706 l 22 54 M760 822 l 16 72 M260 894 l -24 66" fill="none" stroke="#6c5035" stroke-opacity=".12" stroke-width="1.3"></path>
-      <!-- warm golden window-light squares cast onto floorboards -->
-      <polygon points="870,736 984,736 910,836 798,836" fill="#fff5d4" opacity=".26"></polygon>
-      <polygon points="1000,736 1110,736 1044,836 930,836" fill="#fff5d4" opacity=".22"></polygon>
-      <polygon points="784,852 898,852 824,956 710,956" fill="#fff5d4" opacity=".18"></polygon>
-
-      <!-- lush potted leafy fiddle-leaf fig plant in woven basket on far-right corner (decor only) -->
-      <g>
-        <ellipse cx="1114" cy="832" rx="46" ry="11" fill="#4c3522" opacity=".12"></ellipse>
-        <!-- woven seagrass basket -->
-        <path d="M 1074 748 H 1154 L 1144 826 C 1126 834, 1102 834, 1084 826 Z" fill="#d9bd92" stroke="#664b30" stroke-opacity=".48" stroke-width="1.8"></path>
-        <path d="M 1077 772 Q 1114 778, 1151 772 M 1080 798 Q 1114 804, 1148 798" fill="none" stroke="#9b7950" stroke-opacity=".5" stroke-width="1.8"></path>
-        <!-- stems & soft watercolor botanical leaves -->
-        <path d="M 1114 748 C 1112 710, 1102 680, 1094 652 M 1114 748 C 1118 708, 1132 682, 1142 658 M 1114 748 C 1114 700, 1116 664, 1118 624" fill="none" stroke="#5b4734" stroke-width="3" stroke-linecap="round"></path>
-        <ellipse cx="1078" cy="676" rx="28" ry="18" transform="rotate(-28 1078 676)" fill="#789966" stroke="#445b3a" stroke-opacity=".6" stroke-width="1.6"></ellipse>
-        <ellipse cx="1146" cy="686" rx="26" ry="17" transform="rotate(24 1146 686)" fill="#6b8d5b" stroke="#445b3a" stroke-opacity=".6" stroke-width="1.6"></ellipse>
-        <ellipse cx="1100" cy="636" rx="27" ry="17" transform="rotate(-12 1100 636)" fill="#85a672" stroke="#445b3a" stroke-opacity=".6" stroke-width="1.6"></ellipse>
-        <ellipse cx="1136" cy="642" rx="24" ry="16" transform="rotate(18 1136 642)" fill="#749563" stroke="#445b3a" stroke-opacity=".6" stroke-width="1.6"></ellipse>
-        <ellipse cx="1116" cy="606" rx="22" ry="15" transform="rotate(-4 1116 606)" fill="#92b27e" stroke="#445b3a" stroke-opacity=".6" stroke-width="1.6"></ellipse>
-      </g>
-
-      <!-- cozy fringed woven cream-and-terracotta boho rug -->
-      <path d="M 112 874 C 248 838, 536 840, 672 868 C 598 942, 232 948, 112 874 Z" fill="#efe3cc" stroke="#6d5139" stroke-opacity=".32" stroke-width="1.8"></path>
-      <path d="M 146 876 C 266 848, 518 850, 640 872 C 574 928, 250 932, 146 876 Z" fill="none" stroke="#b96348" stroke-opacity=".44" stroke-width="3" stroke-dasharray="10 7"></path>
-      <path d="M 188 880 C 290 860, 496 862, 600 878" fill="none" stroke="#c39252" stroke-opacity=".4" stroke-width="2"></path>
-      <!-- tiny woven terracotta diamond motifs on rug -->
-      <path d="M 225 890 l 12 -6 l 12 6 l -12 6 Z M 552 888 l 12 -6 l 12 6 l -12 6 Z" fill="#c47458" fill-opacity=".35"></path>
-      <!-- little woven rug tassels -->
-      <path d="M 110 869 l -14 5 M 112 879 l -15 6 M 119 888 l -14 7 M 672 864 l 14 4 M 668 874 l 15 6 M 660 884 l 14 7" stroke="#8a6c4e" stroke-opacity=".5" stroke-width="1.8" stroke-linecap="round"></path>
-
-      <!-- cozy corner reading nook: knitted sage throw blanket + layered blush & cream floor cushions (decor only) -->
-      <g>
-        <ellipse cx="108" cy="842" rx="88" ry="18" fill="#4c3522" opacity=".1"></ellipse>
-        <!-- soft sage knitted throw -->
-        <path d="M 24 832 C 18 796, 54 776, 102 778 C 146 780, 178 798, 184 824 C 176 848, 128 858, 76 854 C 40 851, 28 844, 24 832 Z" fill="#c7d2bf" stroke="#5b6a55" stroke-opacity=".42" stroke-width="1.8"></path>
-        <!-- blush linen floor cushion on top -->
-        <path d="M 54 812 C 48 786, 86 774, 124 778 C 160 782, 176 798, 170 824 C 164 844, 126 852, 92 848 C 60 844, 58 830, 54 812 Z" fill="#e8c8b6" stroke="#6e4b3a" stroke-opacity=".42" stroke-width="1.8"></path>
-        <path d="M 78 794 C 102 790, 134 792, 154 804" fill="none" stroke="#fff6ec" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"></path>
-        <!-- tiny cream bolster pillow tucked behind -->
-        <ellipse cx="74" cy="772" rx="34" ry="17" transform="rotate(-12 74 772)" fill="#f7efe1" stroke="#6e5642" stroke-opacity=".38" stroke-width="1.6"></ellipse>
-      </g>
-
-      <!-- cozy warm honey-oak study desk with drawers & brass pulls -->
-      <ellipse cx="585" cy="862" rx="310" ry="26" fill="#4e3824" opacity=".09"></ellipse>
-      <!-- desk legs -->
-      <path d="M 318 616 L 306 852 M 346 618 L 340 842 M 846 614 L 854 844 M 872 612 L 884 852" fill="none" stroke="#7d5938" stroke-opacity=".75" stroke-width="10" stroke-linecap="round"></path>
-      <path d="M 318 616 L 306 852 M 872 612 L 884 852" fill="none" stroke="#422c19" stroke-opacity=".35" stroke-width="2.2"></path>
-      <!-- cozy slatted honey-oak chair peeking behind right side of desk (decor only) -->
-      <g opacity=".88">
-        <path d="M 656 546 L 664 468 C 686 462, 728 462, 750 468 L 758 546 Z" fill="#dfbe91" fill-opacity=".36" stroke="#6a4b2e" stroke-opacity=".42" stroke-width="2"></path>
-        <line x1="686" y1="466" x2="686" y2="546" stroke="#6a4b2e" stroke-opacity=".35" stroke-width="2"></line>
-        <line x1="726" y1="466" x2="726" y2="546" stroke="#6a4b2e" stroke-opacity=".35" stroke-width="2"></line>
-      </g>
-      <!-- desk drawer apron -->
-      <path d="M 304 580 L 892 576 L 886 632 L 310 636 Z" fill="url(#desk-front)" stroke="#4c3522" stroke-opacity=".46" stroke-width="2"></path>
-      <rect x="334" y="592" width="234" height="30" rx="3" fill="#d3af82" fill-opacity=".45" stroke="#5b3f27" stroke-opacity=".35" stroke-width="1.4"></rect>
-      <rect x="618" y="590" width="242" height="30" rx="3" fill="#d3af82" fill-opacity=".45" stroke="#5b3f27" stroke-opacity=".35" stroke-width="1.4"></rect>
-      <!-- brass drawer knobs -->
-      <circle cx="451" cy="607" r="4.5" fill="#d8aa5b" stroke="#6f4f22" stroke-width="1.3"></circle>
-      <circle cx="739" cy="605" r="4.5" fill="#d8aa5b" stroke="#6f4f22" stroke-width="1.3"></circle>
-      <!-- desk tabletop -->
-      <path d="M 284 552 C 420 548, 720 549, 912 547 L 918 580 C 740 584, 440 583, 278 585 Z" fill="url(#desk-top)" stroke="#4c3522" stroke-opacity=".52" stroke-width="2.2"></path>
-      <path d="M 294 568 C 480 565, 700 566, 906 563" fill="none" stroke="#fff3db" stroke-opacity=".35" stroke-width="2"></path>
-
-      <!-- cozy ceramic paintbrush & colored pencil cup beside desk lamp (decor only) -->
-      <g>
-        <path d="M 792 518 L 786 492 M 799 518 L 800 488 M 806 518 L 812 494" stroke="#7d583c" stroke-width="2.4" stroke-linecap="round"></path>
-        <circle cx="786" cy="491" r="2.4" fill="#c7644b"></circle>
-        <circle cx="800" cy="487" r="2.4" fill="#466b8c"></circle>
-        <circle cx="812" cy="493" r="2.4" fill="#d8a346"></circle>
-        <path d="M 786 551 L 789 518 H 811 L 814 551 Z" fill="#f2e6d0" stroke="#5d4632" stroke-opacity=".5" stroke-width="1.5"></path>
-        <line x1="788" y1="532" x2="812" y2="532" stroke="#7b967c" stroke-opacity=".6" stroke-width="2.5"></line>
-      </g>
-
-      <!-- cozy glowing ceramic desk lamp on far right of desk -->
-      <circle cx="848" cy="462" r="98" fill="url(#lamp-glow)"></circle>
-      <path d="M 824 552 C 822 534, 830 516, 846 516 C 862 516, 870 534, 868 552 Z" fill="#d48c6a" stroke="#5b3b2c" stroke-opacity=".55" stroke-width="1.8"></path>
-      <path d="M 812 492 L 826 450 H 866 L 880 492 Z" fill="#fff1cf" stroke="#7d5a34" stroke-opacity=".52" stroke-width="1.8"></path>
-      <path d="M 846 492 V 516" stroke="#6b4f34" stroke-width="2.4"></path>
-
-      <!-- tiny steaming teacup on saucer on left-front corner of desk -->
-      <ellipse cx="308" cy="554" rx="20" ry="4.6" fill="#f7efe0" stroke="#5b4634" stroke-opacity=".42" stroke-width="1.4"></ellipse>
-      <path d="M 295 536 H 321 C 320 547, 315 553, 308 553 C 301 553, 296 547, 295 536 Z" fill="#fbf5e8" stroke="#5b4634" stroke-opacity=".5" stroke-width="1.5"></path>
-      <path d="M 321 540 C 328 540, 328 548, 320 548" fill="none" stroke="#5b4634" stroke-opacity=".48" stroke-width="1.5"></path>
-      <path d="M 303 529 C 300 522, 306 516, 303 510 M 312 528 C 310 521, 316 516, 313 509" fill="none" stroke="#9e8770" stroke-opacity=".45" stroke-width="1.4" stroke-linecap="round"></path>
-
-      <!-- soft object contact shadows -->
-      <ellipse cx="510" cy="563" rx="54" ry="6" fill="#4c3522" opacity=".09"></ellipse>
-      <ellipse cx="754" cy="556" rx="58" ry="7" fill="#4c3522" opacity=".09"></ellipse>
-      <ellipse cx="645" cy="566" rx="68" ry="8" fill="#4c3522" opacity=".08"></ellipse>
-      <ellipse cx="452" cy="895" rx="108" ry="12" fill="#4c3522" opacity=".09"></ellipse>
-      <ellipse cx="972" cy="842" rx="42" ry="7" fill="#4c3522" opacity=".10"></ellipse>
-
-      <!-- cozy picture window on right wall -->
-      <rect x="886" y="108" width="286" height="444" fill="url(#scene-glass)" stroke="#62462d" stroke-opacity=".58" stroke-width="3"></rect>
-      <rect x="898" y="120" width="262" height="420" fill="none" stroke="#62462d" stroke-opacity=".22" stroke-width="1.5"></rect>
-      <!-- wooden window sill -->
-      <path d="M 870 550 H 1188 L 1182 572 H 876 Z" fill="#e5cfa9" stroke="#5a4029" stroke-opacity=".5" stroke-width="2"></path>
-      <!-- cute tiny potted trailing plant on right edge of sill -->
-      <path d="M 1116 550 L 1122 524 H 1152 L 1158 550 Z" fill="#c77657" stroke="#5a392b" stroke-opacity=".55" stroke-width="1.6"></path>
-      <path d="M 1136 524 C 1126 510, 1112 508, 1104 516 M 1138 524 C 1144 506, 1160 504, 1168 514 M 1148 532 C 1160 542, 1168 564, 1162 586" fill="none" stroke="#5e7951" stroke-width="2.2" stroke-linecap="round"></path>
-      <ellipse cx="1116" cy="512" rx="7" ry="4.5" transform="rotate(-20 1116 512)" fill="#7a9668" stroke="#475c3b" stroke-width="1"></ellipse>
-      <ellipse cx="1156" cy="511" rx="7" ry="4.5" transform="rotate(24 1156 511)" fill="#7a9668" stroke="#475c3b" stroke-width="1"></ellipse>
-      <ellipse cx="1164" cy="558" rx="6" ry="4" transform="rotate(62 1164 558)" fill="#8aa478" stroke="#475c3b" stroke-width="1"></ellipse>
-      <ellipse cx="1162" cy="580" rx="5.5" ry="3.8" transform="rotate(78 1162 580)" fill="#7a9668" stroke="#475c3b" stroke-width="1"></ellipse>
-    </svg>
-
-    <div class="so" id="so-wall" data-i="2" style="left:28.5%;top:8.5%;width:15%">
-      <span class="so-frame"><img src="assets/museum/watercolor/03-great-wall.jpg" alt="" draggable="false"></span>
+      <!-- All 12 exhibit regions mapped pixel-accurately on the panorama (outlined in #0000FF heart blue) -->
+      <div class="so" id="so-cat" data-i="0" style="left:9.8%;top:51.6%;width:14.8%;height:36.6%"></div>
+      <div class="so" id="so-notebook" data-i="1" style="left:24.0%;top:75.2%;width:18.2%;height:21.2%"></div>
+      <div class="so" id="so-wall" data-i="2" style="left:8.8%;top:15.6%;width:28.6%;height:27.0%"></div>
+      <div class="so" id="so-dress" data-i="3" style="left:54.8%;top:46.5%;width:16.2%;height:38.5%"></div>
+      <div class="so" id="so-langqiao" data-i="4" style="left:27.6%;top:33.6%;width:17.6%;height:27.8%"></div>
+      <div class="so" id="so-sunflower" data-i="5" style="left:71.2%;top:49.8%;width:11.4%;height:42.0%"></div>
+      <div class="so" id="so-ears" data-i="6" style="left:58.0%;top:27.8%;width:11.6%;height:20.4%"></div>
+      <div class="so" id="so-star" data-i="7" style="left:31.8%;top:84.8%;width:3.8%;height:6.2%"></div>
+      <div class="so" id="so-card" data-i="8" style="left:39.4%;top:85.8%;width:9.2%;height:10.8%"></div>
+      <div class="so" id="so-bottle" data-i="9" style="left:25.3%;top:61.0%;width:5.1%;height:23.4%"></div>
+      <div class="so" id="so-hqb" data-i="10" style="left:84.8%;top:19.6%;width:13.0%;height:22.2%"></div>
+      <div class="so" id="so-fireworks" data-i="11" style="left:56.8%;top:5.2%;width:29.2%;height:23.8%"></div>
     </div>
-    <div class="so" id="so-hqb" data-i="10" style="left:55.2%;top:7.2%;width:11.2%">
-      <span class="so-frame"><img src="assets/museum/watercolor/11-huaqiangbei-modern.svg" alt="" draggable="false"></span>
-    </div>
-    <div class="so" id="so-ears" data-i="6" style="left:56.1%;top:26.4%;width:9.4%">
-      <span class="so-frame"><img src="assets/museum/watercolor/07-ears.jpg" alt="" draggable="false"></span>
-    </div>
-    <div class="so so-blend" id="so-star" data-i="7" style="left:46.2%;top:10.6%;width:7.2%">
-      <img src="assets/museum/watercolor/08-star.jpg" alt="" draggable="false">
-    </div>
-    <div class="so so-blend" id="so-dress" data-i="3" style="left:3.4%;top:21.2%;width:20.6%">
-      <img src="assets/museum/watercolor/04-dress-ankle.svg" alt="" draggable="false">
-    </div>
-    <div class="so so-blend" id="so-fireworks" data-i="11" style="left:74.8%;top:13.8%;width:22%">
-      <img src="assets/museum/watercolor/12-fireworks.jpg" alt="" draggable="false">
-    </div>
-    <div class="so so-paper" id="so-langqiao" data-i="4" style="left:28.4%;top:43.4%;width:9.5%;--rot:-5deg">
-      <img src="assets/museum/watercolor/05-langqiao.jpg" alt="" draggable="false">
-    </div>
-    <div class="so so-blend" id="so-sunflower" data-i="5" style="left:35.8%;top:29.5%;width:14.4%">
-      <img src="assets/museum/watercolor/06-sunflower.jpg" alt="" draggable="false">
-    </div>
-    <div class="so so-blend" id="so-notebook" data-i="1" style="left:57.6%;top:41.5%;width:10.6%;--rot:-2deg">
-      <img src="assets/museum/watercolor/02-notebook.jpg" alt="" draggable="false">
-    </div>
-    <div class="so so-blend" id="so-card" data-i="8" style="left:48.4%;top:45.4%;width:9.2%;--rot:5deg">
-      <img src="assets/museum/watercolor/09-octopus.jpg" alt="" draggable="false">
-    </div>
-    <div class="so" id="so-cat" data-i="0" style="left:28.8%;top:64.0%;width:18.8%;z-index:8">
-      <img src="assets/museum/watercolor/01-cat-cutout.png" alt="" draggable="false">
-    </div>
-    <div class="so so-blend" id="so-bottle" data-i="9" style="left:74.8%;top:68.2%;width:12.4%">
-      <img src="assets/museum/watercolor/10-bottle.jpg" alt="" draggable="false">
-    </div>
-
-    <svg class="scene-over" viewBox="0 0 1200 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-      <!-- wooden coat peg & string holding the ankle-length striped dress -->
-      <circle cx="166" cy="212" r="5" fill="#b48758" stroke="#4f3723" stroke-width="1.6"></circle>
-      <path d="M 166 217 C 165 234, 166 248, 166 266" fill="none" stroke="#5b432e" stroke-opacity=".55" stroke-width="1.8"></path>
-
-      <!-- hand-blown clear glass jar vase holding the sunflower on the desk -->
-      <path d="M 484 494 C 475 512, 471 536, 473 552 C 474 559, 477 564, 482 566 L 550 566 C 555 563, 558 552, 559 539 C 560 521, 555 505, 550 494 Z" fill="#f3f6f4" fill-opacity=".58" stroke="#4f463b" stroke-opacity=".46" stroke-width="2"></path>
-      <path d="M 483 495 C 504 491, 530 491, 551 495" fill="none" stroke="#4f463b" stroke-opacity=".42" stroke-width="2"></path>
-      <path d="M 482 524 C 504 520, 530 520, 552 524" fill="none" stroke="#7c969b" stroke-opacity=".28" stroke-width="2"></path>
-      <path d="M 490 508 C 487 522, 487 536, 490 550" fill="none" stroke="#ffffff" stroke-opacity=".65" stroke-width="2.4" stroke-linecap="round"></path>
-
-      <!-- window mullions & cozy tied-back oatmeal linen curtains -->
-      <path d="M 1029 110 V 550 M 890 330 H 1170" fill="none" stroke="#62462d" stroke-opacity=".46" stroke-width="2.6"></path>
-      <!-- curtain rod -->
-      <path d="M 862 96 H 1196" stroke="#62462d" stroke-width="4" stroke-linecap="round"></path>
-      <circle cx="860" cy="96" r="6" fill="#c79e69" stroke="#5b4128" stroke-width="1.5"></circle>
-      <circle cx="1196" cy="96" r="6" fill="#c79e69" stroke="#5b4128" stroke-width="1.5"></circle>
-      <!-- left curtain drape -->
-      <path d="M 874 98 H 926 C 916 210, 902 285, 886 355 C 908 420, 916 485, 918 552 H 872 Z" fill="url(#curtain-L)" fill-opacity=".86" stroke="#6d5640" stroke-opacity=".42" stroke-width="1.6"></path>
-      <path d="M 872 352 Q 890 360, 904 352" fill="none" stroke="#a8472f" stroke-opacity=".68" stroke-width="3" stroke-linecap="round"></path>
-      <!-- right curtain drape -->
-      <path d="M 1188 98 H 1138 C 1148 210, 1160 285, 1174 355 C 1154 420, 1148 485, 1146 552 H 1188 Z" fill="url(#curtain-L)" fill-opacity=".86" stroke="#6d5640" stroke-opacity=".42" stroke-width="1.6"></path>
-      <path d="M 1188 352 Q 1170 360, 1156 352" fill="none" stroke="#a8472f" stroke-opacity=".68" stroke-width="3" stroke-linecap="round"></path>
-
-      <!-- red thumbtack pinning the red star -->
-      <circle cx="598" cy="128" r="3.6" fill="#a8472f"></circle>
-    </svg>
   </div>
 
   <div class="scene-chrome">
-    <p class="scene-kicker">Heart · the year in one room</p>
+    <p class="scene-kicker">Heart · the year in one panorama</p>
     <div class="scene-side">
       <button class="sound scene-sound" data-sound type="button" aria-pressed="true" aria-label="Sound" title="Sound on · click to mute">
         <svg class="sound-off" viewBox="0 0 24 24" aria-hidden="true">
@@ -2290,34 +2199,34 @@ button { font: inherit; color: inherit; }
 <section class="finale" id="finale" hidden aria-label="Thank you — 2026 folded back into the heart">
   <div class="finale-stage">
     <div class="float-hearts" aria-hidden="true">
-      <span class="fh" style="--x:6%;--y:18%;--s:26px;--r:-16deg;--c:#c9684e;--o:0.78;--delay:180ms;--dur:3.8s">
+      <span class="fh" style="--x:6%;--y:18%;--s:26px;--r:-16deg;--c:#0000FF;--o:0.78;--delay:180ms;--dur:3.8s">
         <svg viewBox="0 0 100 92"><path fill="currentColor" d="M50 91 C 26 76, 1 55, 1 28 C 1 11, 14 1, 29 1 C 39 1, 46 7, 50 14 C 54 7, 61 1, 71 1 C 86 1, 99 11, 99 28 C 99 55, 74 76, 50 91 Z"/></svg>
       </span>
-      <span class="fh" style="--x:93%;--y:15%;--s:22px;--r:14deg;--c:#d98a6c;--o:0.72;--delay:260ms;--dur:4.4s">
+      <span class="fh" style="--x:93%;--y:15%;--s:22px;--r:14deg;--c:#0000FF;--o:0.72;--delay:260ms;--dur:4.4s">
         <svg viewBox="0 0 100 92"><path fill="none" stroke="currentColor" stroke-width="6" d="M50 91 C 26 76, 1 55, 1 28 C 1 11, 14 1, 29 1 C 39 1, 46 7, 50 14 C 54 7, 61 1, 71 1 C 86 1, 99 11, 99 28 C 99 55, 74 76, 50 91 Z"/></svg>
       </span>
-      <span class="fh" style="--x:14%;--y:78%;--s:19px;--r:18deg;--c:#c39252;--o:0.75;--delay:340ms;--dur:3.5s">
+      <span class="fh" style="--x:14%;--y:78%;--s:19px;--r:18deg;--c:#0000FF;--o:0.75;--delay:340ms;--dur:3.5s">
         <svg viewBox="0 0 100 92"><path fill="currentColor" d="M50 91 C 26 76, 1 55, 1 28 C 1 11, 14 1, 29 1 C 39 1, 46 7, 50 14 C 54 7, 61 1, 71 1 C 86 1, 99 11, 99 28 C 99 55, 74 76, 50 91 Z"/></svg>
       </span>
-      <span class="fh" style="--x:89%;--y:74%;--s:28px;--r:-12deg;--c:#a8472f;--o:0.68;--delay:300ms;--dur:4.1s">
+      <span class="fh" style="--x:89%;--y:74%;--s:28px;--r:-12deg;--c:#0000FF;--o:0.68;--delay:300ms;--dur:4.1s">
         <svg viewBox="0 0 100 92"><path fill="currentColor" d="M50 91 C 26 76, 1 55, 1 28 C 1 11, 14 1, 29 1 C 39 1, 46 7, 50 14 C 54 7, 61 1, 71 1 C 86 1, 99 11, 99 28 C 99 55, 74 76, 50 91 Z"/></svg>
       </span>
-      <span class="fh" style="--x:24%;--y:4%;--s:16px;--r:-8deg;--c:#a8472f;--o:0.55;--delay:420ms;--dur:3.9s">
+      <span class="fh" style="--x:24%;--y:4%;--s:16px;--r:-8deg;--c:#0000FF;--o:0.55;--delay:420ms;--dur:3.9s">
         <svg viewBox="0 0 100 92"><path fill="none" stroke="currentColor" stroke-width="7" d="M50 91 C 26 76, 1 55, 1 28 C 1 11, 14 1, 29 1 C 39 1, 46 7, 50 14 C 54 7, 61 1, 71 1 C 86 1, 99 11, 99 28 C 99 55, 74 76, 50 91 Z"/></svg>
       </span>
-      <span class="fh" style="--x:78%;--y:4%;--s:17px;--r:11deg;--c:#c39252;--o:0.65;--delay:380ms;--dur:4.6s">
+      <span class="fh" style="--x:78%;--y:4%;--s:17px;--r:11deg;--c:#0000FF;--o:0.65;--delay:380ms;--dur:4.6s">
         <svg viewBox="0 0 100 92"><path fill="currentColor" d="M50 91 C 26 76, 1 55, 1 28 C 1 11, 14 1, 29 1 C 39 1, 46 7, 50 14 C 54 7, 61 1, 71 1 C 86 1, 99 11, 99 28 C 99 55, 74 76, 50 91 Z"/></svg>
       </span>
-      <span class="fh" style="--x:2%;--y:52%;--s:15px;--r:9deg;--c:#d98a6c;--o:0.62;--delay:480ms;--dur:3.7s">
+      <span class="fh" style="--x:2%;--y:52%;--s:15px;--r:9deg;--c:#0000FF;--o:0.62;--delay:480ms;--dur:3.7s">
         <svg viewBox="0 0 100 92"><path fill="currentColor" d="M50 91 C 26 76, 1 55, 1 28 C 1 11, 14 1, 29 1 C 39 1, 46 7, 50 14 C 54 7, 61 1, 71 1 C 86 1, 99 11, 99 28 C 99 55, 74 76, 50 91 Z"/></svg>
       </span>
-      <span class="fh" style="--x:97%;--y:46%;--s:18px;--r:-15deg;--c:#c9684e;--o:0.64;--delay:450ms;--dur:4.3s">
+      <span class="fh" style="--x:97%;--y:46%;--s:18px;--r:-15deg;--c:#0000FF;--o:0.64;--delay:450ms;--dur:4.3s">
         <svg viewBox="0 0 100 92"><path fill="none" stroke="currentColor" stroke-width="6.5" d="M50 91 C 26 76, 1 55, 1 28 C 1 11, 14 1, 29 1 C 39 1, 46 7, 50 14 C 54 7, 61 1, 71 1 C 86 1, 99 11, 99 28 C 99 55, 74 76, 50 91 Z"/></svg>
       </span>
-      <span class="fh" style="--x:33%;--y:95%;--s:16px;--r:-10deg;--c:#d98a6c;--o:0.6;--delay:500ms;--dur:4s">
+      <span class="fh" style="--x:33%;--y:95%;--s:16px;--r:-10deg;--c:#0000FF;--o:0.6;--delay:500ms;--dur:4s">
         <svg viewBox="0 0 100 92"><path fill="none" stroke="currentColor" stroke-width="7" d="M50 91 C 26 76, 1 55, 1 28 C 1 11, 14 1, 29 1 C 39 1, 46 7, 50 14 C 54 7, 61 1, 71 1 C 86 1, 99 11, 99 28 C 99 55, 74 76, 50 91 Z"/></svg>
       </span>
-      <span class="fh" style="--x:69%;--y:93%;--s:19px;--r:13deg;--c:#c9684e;--o:0.7;--delay:540ms;--dur:3.6s">
+      <span class="fh" style="--x:69%;--y:93%;--s:19px;--r:13deg;--c:#0000FF;--o:0.7;--delay:540ms;--dur:3.6s">
         <svg viewBox="0 0 100 92"><path fill="currentColor" d="M50 91 C 26 76, 1 55, 1 28 C 1 11, 14 1, 29 1 C 39 1, 46 7, 50 14 C 54 7, 61 1, 71 1 C 86 1, 99 11, 99 28 C 99 55, 74 76, 50 91 Z"/></svg>
       </span>
     </div>
@@ -2364,6 +2273,31 @@ button { font: inherit; color: inherit; }
         <div class="exhibit-stage" id="exhibit-stage">
           <div class="art-frame" id="art-frame">
             <canvas class="exhibit-3d-canvas" id="exhibit-3d-canvas" aria-label="Interactive 3D exhibit showcase"></canvas>
+            <div class="exhibit-bust" id="exhibit-bust" hidden="">
+              <div class="ex-bust-card">
+                <div class="ex-bust-tilt">
+                  <img class="ex-bust-img ex-bust-rest" src="assets/museum/watercolor/07-ears-bust-rest.png" alt="3D chibi girl figurine wearing four silver ear piercings and a silver Saturn necklace" draggable="false">
+                  <img class="ex-bust-img ex-bust-smile" src="assets/museum/watercolor/07-ears-bust-smile.png" alt="" aria-hidden="true" draggable="false">
+                  <div class="ex-bust-sparkles" aria-hidden="true">
+                    <span class="ex-bust-sp" style="--x:26.4%;--y:49.5%;--s:20px;--dur:2.3s;--del:0.0s">
+                      <svg viewBox="0 0 32 32"><path fill="currentColor" d="M16 1 L18.3 13.7 L31 16 L18.3 18.3 L16 31 L13.7 18.3 L1 16 L13.7 13.7 Z"/></svg>
+                    </span>
+                    <span class="ex-bust-sp" style="--x:28.7%;--y:50.6%;--s:24px;--dur:2.6s;--del:0.7s">
+                      <svg viewBox="0 0 32 32"><path fill="currentColor" d="M16 1 L18.3 13.7 L31 16 L18.3 18.3 L16 31 L13.7 18.3 L1 16 L13.7 13.7 Z"/></svg>
+                    </span>
+                    <span class="ex-bust-sp" style="--x:75.5%;--y:44.3%;--s:26px;--dur:2.1s;--del:0.35s">
+                      <svg viewBox="0 0 32 32"><path fill="currentColor" d="M16 1 L18.3 13.7 L31 16 L18.3 18.3 L16 31 L13.7 18.3 L1 16 L13.7 13.7 Z"/></svg>
+                    </span>
+                    <span class="ex-bust-sp" style="--x:71.0%;--y:50.6%;--s:24px;--dur:2.5s;--del:1.15s">
+                      <svg viewBox="0 0 32 32"><path fill="currentColor" d="M16 1 L18.3 13.7 L31 16 L18.3 18.3 L16 31 L13.7 18.3 L1 16 L13.7 13.7 Z"/></svg>
+                    </span>
+                    <span class="ex-bust-sp" style="--x:48.2%;--y:72.8%;--s:18px;--dur:3.0s;--del:0.55s">
+                      <svg viewBox="0 0 32 32"><path fill="currentColor" d="M16 1 L18.3 13.7 L31 16 L18.3 18.3 L16 31 L13.7 18.3 L1 16 L13.7 13.7 Z"/></svg>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
             <div class="exhibit-3d-fallback" id="exhibit-3d-fallback" hidden="">
               <div class="art-hold" id="art-hold"></div>
             </div>
@@ -2442,7 +2376,8 @@ const OBJECTS = [
     quote: 'Some wishes arrive on four legs.',
     painting: 'assets/museum/watercolor/01-cat.jpg',
     photo: '',
-    wash: ['#b08a5f', '#e2cfa8', '#6d6458']
+    plateBg: '#eef8ff',
+    wash: ['#a8dcff', '#d6efff', '#7eb8f2']
   },
   {
     numeral: 'II',
@@ -2459,7 +2394,8 @@ const OBJECTS = [
     quote: 'A gift that arrives with evidence attached.',
     painting: 'assets/museum/watercolor/02-notebook.jpg',
     photo: '',
-    wash: ['#31506e', '#d9cbb0', '#b23a2e']
+    plateBg: '#eaf5ff',
+    wash: ['#9ecbf7', '#d2e9fe', '#75aae8']
   },
   {
     numeral: 'III',
@@ -2476,7 +2412,8 @@ const OBJECTS = [
     quote: 'Chengdu has a Great Wall. I have receipts.',
     painting: 'assets/museum/watercolor/03-great-wall.jpg',
     photo: '',
-    wash: ['#8a7b62', '#ddc9a4', '#4f6b4a']
+    plateBg: '#ecf7fe',
+    wash: ['#9dd4f4', '#d4eefc', '#79b2e2']
   },
   {
     numeral: 'IV',
@@ -2493,7 +2430,8 @@ const OBJECTS = [
     quote: 'Eighteen looked good in stripes.',
     painting: 'assets/museum/watercolor/04-dress-ankle.svg',
     photo: '',
-    wash: ['#22374d', '#efe6d4', '#7f8a93']
+    plateBg: '#e9f4ff',
+    wash: ['#96c3f4', '#d3e7fd', '#6ea2e0']
   },
   {
     numeral: 'V',
@@ -2510,7 +2448,8 @@ const OBJECTS = [
     quote: 'I read it for fun. The exam called my bluff.',
     painting: 'assets/museum/watercolor/05-langqiao.jpg',
     photo: '',
-    wash: ['#22374d', '#c9b48e', '#31506e']
+    plateBg: '#ebf7fd',
+    wash: ['#94d4ef', '#d0eefb', '#6eaeda']
   },
   {
     numeral: 'VI',
@@ -2527,7 +2466,8 @@ const OBJECTS = [
     quote: 'Twelve years of school, one very smug flower.',
     painting: 'assets/museum/watercolor/06-sunflower.jpg',
     photo: '',
-    wash: ['#d99a2b', '#6f7f4a', '#8c2b21']
+    plateBg: '#eff9ff',
+    wash: ['#a2daff', '#d8f1ff', '#76b5f0']
   },
   {
     numeral: 'VII',
@@ -2544,7 +2484,8 @@ const OBJECTS = [
     quote: 'Small holes, big opinion.',
     painting: 'assets/museum/watercolor/07-ears.jpg',
     photo: '',
-    wash: ['#caa98e', '#e6d3b8', '#d99a2b']
+    plateBg: '#ecf6ff',
+    wash: ['#a4d1ff', '#d9ecff', '#78a9f5']
   },
   {
     numeral: 'VIII',
@@ -2561,7 +2502,8 @@ const OBJECTS = [
     quote: 'Some things are clearer out of focus.',
     painting: 'assets/museum/watercolor/08-star.jpg',
     photo: '',
-    wash: ['#b23a2e', '#e2c9a2', '#8c2b21']
+    plateBg: '#e8f4fe',
+    wash: ['#96c6f8', '#d2e8fd', '#6ca2e6']
   },
   {
     numeral: 'IX',
@@ -2578,7 +2520,8 @@ const OBJECTS = [
     quote: 'One card, eight arms, no fixed address.',
     painting: 'assets/museum/watercolor/09-octopus.jpg',
     photo: '',
-    wash: ['#b23a2e', '#31506e', '#efe0c6']
+    plateBg: '#eaf6fd',
+    wash: ['#94d1f2', '#d0ecfb', '#6baee2']
   },
   {
     numeral: 'X',
@@ -2595,7 +2538,8 @@ const OBJECTS = [
     quote: 'Everything else is optional.',
     painting: 'assets/museum/watercolor/10-bottle.jpg',
     photo: '',
-    wash: ['#31506e', '#c9c2ae', '#4f6b4a']
+    plateBg: '#ebf6fc',
+    wash: ['#98cbec', '#d4ecfa', '#6ea6d9']
   },
   {
     numeral: 'XI',
@@ -2612,7 +2556,8 @@ const OBJECTS = [
     quote: 'A market is a city thinking out loud.',
     painting: 'assets/museum/watercolor/11-huaqiangbei-modern.svg',
     photo: '',
-    wash: ['#b23a2e', '#d9c08a', '#31506e']
+    plateBg: '#e7f3ff',
+    wash: ['#8ec1f8', '#cde5fe', '#669be8']
   },
   {
     numeral: 'XII',
@@ -2628,7 +2573,8 @@ const OBJECTS = [
     quote: 'Radiant fireworks bloom across the sky — with you, I wander in search of love no more.',
     painting: 'assets/museum/watercolor/12-fireworks.jpg',
     photo: '',
-    wash: ['#1b1a17', '#d99a2b', '#31506e']
+    plateBg: '#e5f1fe',
+    wash: ['#88b6f2', '#cae1fc', '#5d8ee0']
   }
 ];
 
@@ -2648,6 +2594,7 @@ const OBJECTS = [
   const leafArt   = document.querySelector('.leaf-art');
   const exhibitStage = document.getElementById('exhibit-stage');
   const exCanvas  = document.getElementById('exhibit-3d-canvas');
+  const exBust    = document.getElementById('exhibit-bust');
   const exFallback = document.getElementById('exhibit-3d-fallback');
   const exPedestal = document.getElementById('exhibit-pedestal');
   const exHint    = document.getElementById('exhibit-3d-hint');
@@ -3487,45 +3434,9 @@ const OBJECTS = [
       voice(master, 659.25, t + 0.07, 0.18, 0.022, 0.01, 0.32);
     }
 
+    /* Background music removed — only clean, selective sound effects remain */
     function begin() {
-      if (pulseActive || !want) return;
-      if (!unlocked || !enabled || document.hidden) return;
-      if (current && current.key === want.key) return;
-      const def = want;
-      const token = ++gen;
-      stopCurrent(600);
-      ensureCtx();
-      if (ctx && ctx.state === 'suspended') ctx.resume().catch(function () {});
-
-      if (!def.file) { ambience(def, token); return; }
-
-      let el = cache[def.file];
-      if (!el) {
-        el = new Audio();
-        el.src = def.file;
-        el.loop = true;
-        el.preload = 'auto';
-        el.volume = 0;
-        cache[def.file] = el;
-      }
-      if (el.__failed) { ambience(def, token); return; }
-      try { el.currentTime = 0; } catch (err) {}
-      el.volume = 0;
-
-      const ok = function () {
-        if (token !== gen) { try { el.pause(); } catch (err) {} return; }
-        current = { key: def.key, el: el };
-        fadeEl(el, VOLUME, 1200);
-      };
-      const fail = function () {
-        if (token !== gen) return;
-        el.__failed = true;
-        try { el.pause(); } catch (err) {}
-        ambience(def, token);
-      };
-      const p = el.play();
-      if (p && typeof p.then === 'function') p.then(ok, fail);
-      else ok();
+      stopCurrent(300);
     }
 
     function unlock() {
@@ -3533,40 +3444,32 @@ const OBJECTS = [
         unlocked = true;
         ensureCtx();
         if (ctx && ctx.state === 'suspended') ctx.resume().catch(function () {});
-        if (pulseActive) { pulseStart(); return; }
-        if (enabled && want) {
-          clearTimeout(armTimer);
-          armTimer = setTimeout(function () {
-            if (unlocked && enabled && want) begin();
-          }, 110);
-        }
+        if (pulseActive && enabled) pulseStart();
         return;
       }
       if (ctx && ctx.state === 'suspended') ctx.resume().catch(function () {});
       if (pulseActive && enabled) pulseStart();
     }
 
-    function playExhibit(index) {
-      const def = TRACKS[index];
-      if (!def) return;
+    function playExhibit() {
       pulseActive = false;
       pulseStop(300);
-      want = def;
+      want = null;
       clearTimeout(armTimer);
-      if (unlocked && enabled) begin();
+      stopCurrent(300);
     }
 
     function playOutside() {
       pulseActive = false;
       pulseStop(400);
-      want = OUTSIDE_TRACK;
+      want = null;
       clearTimeout(armTimer);
-      if (unlocked && enabled) begin();
+      stopCurrent(300);
     }
 
     function enterScene() {
       pulseActive = false;
-      pulseStop(800);
+      pulseStop(600);
       playOutside();
     }
 
@@ -3576,7 +3479,7 @@ const OBJECTS = [
         want = null;
         clearTimeout(armTimer);
         ++gen;
-        stopCurrent(520);
+        stopCurrent(300);
         if (unlocked && enabled) pulseStart();
       } else {
         pulseStop(300);
@@ -3591,14 +3494,13 @@ const OBJECTS = [
       if (!enabled) {
         ++gen;
         pulseStop(160);
-        stopCurrent(400);
+        stopCurrent(300);
         return;
       }
       unlocked = true;
       ensureCtx();
       if (ctx && ctx.state === 'suspended') ctx.resume().catch(function () {});
-      if (pulseActive) { pulseStart(); return; }
-      if (want) begin();
+      if (pulseActive) pulseStart();
     }
 
     function toggle() { setEnabled(!enabled); }
@@ -3618,11 +3520,7 @@ const OBJECTS = [
         return;
       }
       if (!enabled || !unlocked) return;
-      if (pulseActive) { pulseStart(); return; }
-      if (want) {
-        clearTimeout(armTimer);
-        armTimer = setTimeout(function () { if (enabled && unlocked && want) begin(); }, 240);
-      }
+      if (pulseActive) pulseStart();
     });
 
     return {
@@ -3646,8 +3544,14 @@ const OBJECTS = [
   let chapterBusy = false;
 
   function preloadScene() {
-    Array.prototype.forEach.call(sceneEl.querySelectorAll('.so img'), function (img) {
-      try { img.decode().catch(function () {}); } catch (err) {}
+    const pano = document.getElementById('scene-panorama');
+    if (pano && pano.decode) {
+      try { pano.decode().catch(function () {}); } catch (err) {}
+    }
+    OBJECTS.forEach(function (o) {
+      if (!o || !o.painting) return;
+      const im = new Image();
+      im.src = o.painting;
     });
   }
 
@@ -3678,20 +3582,32 @@ const OBJECTS = [
     }, wait);
   }
 
-  /* hand-drawn outline paths (viewBox 0 0 100 100) matching each scene object */
+  /* Smooth #0000FF heart-blue hand-drawn contour paths (viewBox 0 0 100 100) matching every object in the panorama */
   const SCENE_OUTLINES = [
-    'M 31 12 L 25 36 C 18 46, 17 65, 22 86 C 36 92, 60 92, 71 86 C 84 82, 92 70, 88 55 C 84 68, 76 74, 70 76 C 72 60, 68 44, 62 34 L 58 12 L 48 24 L 40 24 Z',
-    'M 14 4 H 82 Q 92 4 92 14 V 44 H 97 V 56 H 92 V 86 Q 92 94 82 94 H 14 Q 6 94 6 86 V 14 Q 6 4 14 4 Z',
-    'M 3 3 H 97 V 97 H 3 Z',
-    'M 34 8 L 66 8 L 82 22 L 72 34 L 64 29 L 65 44 L 93 93 L 7 93 L 35 44 L 36 29 L 28 34 L 18 22 Z',
-    'M 3 3 H 97 V 97 H 3 Z',
-    'M 50 4 C 72 4, 90 18, 90 36 C 90 50, 74 60, 56 61 L 56 68 L 76 66 L 62 76 L 56 76 L 56 96 L 44 96 L 44 76 L 26 70 L 44 66 L 44 61 C 26 60, 10 50, 10 36 C 10 18, 28 4, 50 4 Z',
-    'M 3 3 H 97 V 97 H 3 Z',
-    'M 50 5 L 62 36 L 95 38 L 69 58 L 78 92 L 50 72 L 22 92 L 31 58 L 5 38 L 38 36 Z',
-    'M 10 8 H 90 Q 96 8 96 16 V 84 Q 96 92 90 92 H 10 Q 4 92 4 84 V 16 Q 4 8 10 8 Z',
-    'M 38 4 Q 50 1 62 4 V 14 L 78 24 V 90 Q 78 96 68 96 H 32 Q 22 96 22 90 V 24 L 38 14 Z',
-    'M 3 3 H 97 V 97 H 3 Z',
-    'M 6 12 Q 36 4 64 10 Q 94 14 95 44 V 92 H 5 V 42 Q 5 20 6 12 Z'
+    /* 0: The Cat */
+    'M 43 3 L 49 14 Q 58 13, 66 14 L 84 2 Q 92 2, 93 12 L 94 27 Q 98 37, 92 48 C 96 62, 95 80, 95 92 Q 86 98, 72 94 Q 62 99, 51 95 L 44 91 Q 28 99, 12 95 Q 1 90, 4 76 Q 11 68, 19 52 C 26 40, 36 33, 41 21 Z',
+    /* 1: The Notebook */
+    'M 48 3 L 98 17 L 98 29 L 60 97 L 6 80 L 4 71 L 6 62 Z',
+    /* 2: The Great Wall */
+    'M 2 22 L 4 5 L 16 4 L 20 16 L 32 20 L 48 8 L 53 16 L 42 26 L 46 34 L 55 25 L 65 25 L 68 44 L 79 42 L 88 24 L 98 24 L 98 42 Q 80 62, 58 73 Q 36 87, 14 96 L 2 96 L 2 74 Q 20 69, 34 58 L 22 44 L 8 36 Z',
+    /* 3: The Striped Dress */
+    'M 40 3 L 66 3 L 88 18 L 93 26 L 84 35 L 74 32 L 75 46 Q 82 72, 82 94 Q 60 99, 34 95 Q 16 92, 4 86 Q 16 62, 30 44 L 28 28 L 22 22 L 30 10 Z',
+    /* 4: Langqiao */
+    'M 2 18 Q 16 8, 22 2 Q 52 10, 82 14 L 98 12 Q 92 28, 82 36 L 82 52 L 96 60 L 96 76 L 86 94 L 72 96 Q 62 70, 46 66 Q 30 70, 20 96 L 8 96 L 6 64 L 15 52 L 15 34 Q 8 28, 2 18 Z',
+    /* 5: The Sunflower + tiny spider */
+    'M 48 2 C 74 2, 95 16, 95 34 C 95 45, 81 51, 64 51 Q 82 58, 92 70 Q 90 80, 74 74 Q 63 66, 58 58 L 54 96 L 44 96 L 46 66 Q 28 73, 12 64 Q 14 54, 42 50 C 16 48, 4 36, 4 24 C 6 10, 24 2, 48 2 Z',
+    /* 6: Ears, Pierced (chibi girl head + pierced ears) */
+    'M 48 2 C 74 2, 90 18, 92 48 Q 99 58, 93 68 L 86 76 Q 84 94, 62 98 L 36 96 Q 14 92, 12 74 Q 2 64, 6 50 C 10 20, 24 2, 48 2 Z',
+    /* 7: The Red Five-Star */
+    'M 56 4 L 66 34 L 97 38 L 72 58 L 80 94 L 50 74 L 18 92 L 28 56 L 4 36 L 38 34 Z',
+    /* 8: The Student Octopus */
+    'M 5 25 L 77 4 Q 84 3, 86 11 L 97 71 Q 98 79, 90 82 L 18 96 Q 11 97, 9 89 L 2 34 Q 1 27, 5 25 Z',
+    /* 9: The Hiking Bottle */
+    'M 34 2 Q 51 0, 68 2 L 76 14 L 70 22 Q 92 28, 94 40 L 95 90 Q 94 98, 50 98 Q 6 98, 5 90 L 7 40 Q 9 28, 30 22 L 24 14 Z',
+    /* 10: Huaqiangbei */
+    'M 3 42 L 30 48 L 36 24 L 45 4 L 56 4 L 65 24 L 68 42 L 96 36 L 97 94 L 3 96 Z',
+    /* 11: Victoria Bay Fireworks */
+    'M 12 52 C 16 20, 34 8, 54 6 C 74 3, 92 14, 96 42 C 98 66, 86 84, 62 86 C 36 88, 12 78, 4 64 Z'
   ];
 
   function createOutlineSvg(idx, delayMs) {
@@ -3703,10 +3619,15 @@ const OBJECTS = [
     svg.setAttribute('aria-hidden', 'true');
     const path = document.createElementNS(ns, 'path');
     path.setAttribute('d', SCENE_OUTLINES[idx] || 'M 4 4 H 96 V 96 H 4 Z');
-    path.setAttribute('pathLength', '100');
     if (delayMs) path.style.setProperty('--od', delayMs + 'ms');
     svg.appendChild(path);
     return svg;
+  }
+
+  function clearSceneOutlines() {
+    Array.prototype.forEach.call(sceneEl.querySelectorAll('.so .so-outline'), function (o) {
+      o.remove();
+    });
   }
 
   function leaveScene() {
@@ -3721,6 +3642,7 @@ const OBJECTS = [
       window.scrollTo(0, 0);
       sceneEl.hidden = true;
       sceneEl.classList.remove('is-live', 'is-outlining', 'is-leaving');
+      clearSceneOutlines();
       chapterBusy = false;
       document.title = 'Heart — The Museum of 2026';
       if (wallTitle) {
@@ -3737,7 +3659,7 @@ const OBJECTS = [
       return;
     }
 
-    /* Phase 1: trace crimson ink outlines around all 12 objects in the room */
+    /* Phase 1: on click, trace all 12 #0000FF heart-blue outlines around the objects */
     const sceneObjects = Array.prototype.slice.call(sceneEl.querySelectorAll('.so'));
     sceneObjects.sort(function (a, b) {
       return Number(a.dataset.i) - Number(b.dataset.i);
@@ -3745,8 +3667,9 @@ const OBJECTS = [
     sceneObjects.forEach(function (el, order) {
       const old = el.querySelector('.so-outline');
       if (old) old.remove();
-      el.appendChild(createOutlineSvg(Number(el.dataset.i), order * 24));
+      el.appendChild(createOutlineSvg(Number(el.dataset.i), order * 26));
     });
+    void sceneEl.offsetWidth;
     sceneEl.classList.add('is-outlining');
     audio.playCollectSwoosh();
 
@@ -3782,6 +3705,9 @@ const OBJECTS = [
 
         const fly = document.createElement('div');
         fly.className = 'fly-item';
+        if (OBJECTS[idx] && OBJECTS[idx].plateBg) {
+          fly.style.setProperty('--fly-bg', OBJECTS[idx].plateBg);
+        }
         fly.style.left = from.left.toFixed(1) + 'px';
         fly.style.top = from.top.toFixed(1) + 'px';
         fly.style.width = from.width.toFixed(1) + 'px';
@@ -3829,9 +3755,8 @@ const OBJECTS = [
           sceneEl.classList.remove('is-live', 'is-outlining', 'is-leaving');
           sceneObjects.forEach(function (so) {
             so.style.visibility = '';
-            const o = so.querySelector('.so-outline');
-            if (o) o.remove();
           });
+          clearSceneOutlines();
           chapterBusy = false;
           document.title = 'Heart — The Museum of 2026';
           if (wallTitle) {
@@ -3840,7 +3765,7 @@ const OBJECTS = [
           }
         }, 280);
       }, 1060);
-    }, 560);
+    }, 840);
   }
 
   function showWallNow() {
@@ -3938,7 +3863,7 @@ const OBJECTS = [
   function burstPlayfulHearts(x, y) {
     if (reduce.matches) return;
     const glyphs = ['\u2665', '\u2661', '\u2665', '\u2661', '\u2665'];
-    const colors = ['#fbf4e6', '#ffd9c7', '#f5c79e', '#fbf4e6', '#e79578'];
+    const colors = ['#0000FF', '#0000FF', '#0000FF', '#0000FF', '#0000FF'];
     glyphs.forEach(function (g, i) {
       const span = document.createElement('span');
       span.className = 'pop-heart';
@@ -4098,7 +4023,7 @@ const OBJECTS = [
             '<span class="wall-turn-line" aria-hidden="true"></span>' +
           '</li>'
         : '';
-      return turn + '<li class="plate-item" style="--i:' + i + '">' +
+      return turn + '<li class="plate-item" style="--i:' + i + ';--plate-bg:' + (o.plateBg || '#d4ecff') + '">' +
         '<button class="plate" type="button" data-i="' + i + '" ' +
           'aria-label="' + esc(o.numeral) + '. ' + esc(o.title) + '. Open the exhibit.">' +
           '<span class="plate-frame">' +
@@ -4441,6 +4366,7 @@ const OBJECTS = [
     viewer: null,
     isScene: false,
     noSpin: false,
+    isLivingBust: false,
     index: -1,
     hover: false,
     dragging: false,
@@ -4454,9 +4380,14 @@ const OBJECTS = [
       onFrame: function (info) {
         if (exhibitStage) {
           exhibitStage.dataset.yaw = (info.yaw * 180 / Math.PI).toFixed(1);
+          if (info.isLivingBust) {
+            exhibitStage.dataset.smile = (info.smile || 0).toFixed(2);
+          }
         }
         if (exPedestal && !info.isScene) {
-          const sx = 0.72 + 0.28 * Math.abs(Math.cos(info.yaw));
+          const sx = info.isLivingBust
+            ? (0.94 + 0.06 * (info.smile || 0))
+            : (0.72 + 0.28 * Math.abs(Math.cos(info.yaw)));
           exPedestal.style.setProperty('--shadow-sx', sx.toFixed(3));
         }
       }
@@ -4480,6 +4411,10 @@ const OBJECTS = [
           ? '🎥 Orbiting live 3D scene'
           : '🎥 Live 3D camera · hover to orbit · drag to explore';
       }
+    } else if (turn3d.isLivingBust) {
+      exHint.textContent = turn3d.hover
+        ? '😊 Smiling · sparkling earrings'
+        : '✨ Hover to make her smile';
     } else if (turn3d.noSpin) {
       exHint.textContent = '✨ 3D pierced ears · hover to tilt gently';
     } else {
@@ -4489,27 +4424,72 @@ const OBJECTS = [
     }
   }
 
+  function setBustSmile(on) {
+    turn3d.hover = !!on;
+    if (exhibitStage) {
+      exhibitStage.classList.toggle('is-smiling', !!on);
+      exhibitStage.dataset.smile = on ? '1' : '0';
+    }
+    if (exPedestal && turn3d.isLivingBust) {
+      exPedestal.style.setProperty('--shadow-sx', on ? '1.000' : '0.940');
+    }
+    updateTurnHint();
+  }
+
   function startExhibit3D(index) {
     turn3d.index = index;
     turn3d.hover = false;
     turn3d.dragging = false;
+
+    if (index === 6 && exBust) {
+      if (turn3d.viewer) turn3d.viewer.stop();
+      turn3d.isScene = false;
+      turn3d.noSpin = true;
+      turn3d.isLivingBust = true;
+      if (exCanvas) exCanvas.hidden = true;
+      if (exFallback) exFallback.hidden = true;
+      exBust.hidden = false;
+      exBust.style.removeProperty('--bust-rx');
+      exBust.style.removeProperty('--bust-ry');
+      if (exhibitStage) {
+        exhibitStage.classList.remove('is-scene', 'is-smiling');
+        exhibitStage.classList.add('is-object', 'is-bust');
+        exhibitStage.style.cursor = 'pointer';
+        exhibitStage.dataset.mode = 'bust';
+        exhibitStage.dataset.smile = '0';
+      }
+      if (exPedestal) exPedestal.style.setProperty('--shadow-sx', '0.940');
+      updateTurnHint();
+      return;
+    }
+
+    if (exBust) {
+      exBust.hidden = true;
+      exBust.style.removeProperty('--bust-rx');
+      exBust.style.removeProperty('--bust-ry');
+    }
     const v = ensureViewer3D();
     if (v) {
       const meta = v.open(index);
       turn3d.isScene = !!(meta && meta.isScene);
       turn3d.noSpin = !!(meta && meta.noSpin);
+      turn3d.isLivingBust = false;
       if (exFallback) exFallback.hidden = true;
       if (exCanvas) exCanvas.hidden = false;
     } else {
       turn3d.isScene = false;
       turn3d.noSpin = false;
+      turn3d.isLivingBust = false;
       if (exFallback) exFallback.hidden = false;
       if (exCanvas) exCanvas.hidden = true;
     }
     if (exhibitStage) {
+      exhibitStage.classList.remove('is-bust', 'is-smiling');
       exhibitStage.classList.toggle('is-scene', turn3d.isScene);
       exhibitStage.classList.toggle('is-object', !turn3d.isScene);
+      exhibitStage.style.cursor = '';
       exhibitStage.dataset.mode = turn3d.isScene ? 'scene' : 'object';
+      exhibitStage.removeAttribute('data-smile');
     }
     updateTurnHint();
   }
@@ -4519,9 +4499,17 @@ const OBJECTS = [
     turn3d.hover = false;
     turn3d.dragging = false;
     turn3d.isScene = false;
+    turn3d.isLivingBust = false;
+    if (exBust) {
+      exBust.hidden = true;
+      exBust.style.removeProperty('--bust-rx');
+      exBust.style.removeProperty('--bust-ry');
+    }
     if (exhibitStage) {
-      exhibitStage.classList.remove('is-turning', 'is-scene', 'is-object');
+      exhibitStage.classList.remove('is-turning', 'is-scene', 'is-object', 'is-bust', 'is-smiling');
+      exhibitStage.style.cursor = '';
       exhibitStage.removeAttribute('data-yaw');
+      exhibitStage.removeAttribute('data-smile');
     }
     if (exPedestal) exPedestal.style.removeProperty('--shadow-sx');
   }
@@ -4529,12 +4517,27 @@ const OBJECTS = [
   if (exhibitStage) {
     exhibitStage.addEventListener('pointerenter', function (e) {
       if (!state.open || e.pointerType === 'touch') return;
+      if (turn3d.isLivingBust) {
+        setBustSmile(true);
+        return;
+      }
       turn3d.hover = true;
       if (turn3d.viewer) turn3d.viewer.setHover(true);
       updateTurnHint();
     });
     exhibitStage.addEventListener('pointermove', function (e) {
-      if (!state.open || !turn3d.dragging) return;
+      if (!state.open) return;
+      if (turn3d.isLivingBust && exBust) {
+        const r = exhibitStage.getBoundingClientRect();
+        if (r.width > 0 && r.height > 0) {
+          const nx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+          const ny = ((e.clientY - r.top) / r.height - 0.5) * 2;
+          exBust.style.setProperty('--bust-ry', (nx * 6.5).toFixed(2) + 'deg');
+          exBust.style.setProperty('--bust-rx', (-ny * 4.5).toFixed(2) + 'deg');
+        }
+        return;
+      }
+      if (!turn3d.dragging) return;
       const dx = e.clientX - turn3d.dragX;
       const dy = e.clientY - turn3d.dragY;
       turn3d.dragX = e.clientX;
@@ -4542,6 +4545,14 @@ const OBJECTS = [
       if (turn3d.viewer) turn3d.viewer.dragBy(dx, dy);
     });
     exhibitStage.addEventListener('pointerleave', function () {
+      if (turn3d.isLivingBust) {
+        if (exBust) {
+          exBust.style.setProperty('--bust-rx', '0deg');
+          exBust.style.setProperty('--bust-ry', '0deg');
+        }
+        setBustSmile(false);
+        return;
+      }
       turn3d.hover = false;
       turn3d.dragging = false;
       if (turn3d.viewer) {
@@ -4552,6 +4563,11 @@ const OBJECTS = [
     });
     exhibitStage.addEventListener('pointerdown', function (e) {
       if (!state.open) return;
+      if (turn3d.isLivingBust) {
+        if (e.pointerType === 'touch') setBustSmile(!turn3d.hover);
+        else setBustSmile(true);
+        return;
+      }
       turn3d.dragging = true;
       turn3d.dragX = e.clientX;
       turn3d.dragY = e.clientY;
