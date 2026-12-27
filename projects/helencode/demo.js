@@ -1,4 +1,4 @@
-// Interactive HelenCode CLI simulator matching agent.py's exact ReAct loop format
+// Interactive HelenMe CLI demo — PolyU DSAI late-night debugging edition (Helen's style)
 
 (function () {
   const outputEl = document.getElementById("terminal-output");
@@ -15,35 +15,68 @@
   const INITIAL_STEPS = [
     {
       lines: [
-        { cls: "term-banner", text: "🤖 HelenCode started! Model: qwen/qwen3.5-9b\nWorking directory: /Users/helenme/my-opencode\nType your request ('exit' to quit):" },
-        { cls: "term-user", text: "You > Add a pytest unit test for safe_path() and run it" },
+        {
+          cls: "term-banner",
+          text:
+            "🤖 HelenMe started! Model: qwen/qwen3.5-9b\n" +
+            "Working directory: /Users/helenme/polyu-dsai-lab\n" +
+            "No hard step limit — stops only on repeated loops, repeated errors, or Ctrl+C.\n" +
+            "Type your request ('exit' to quit):",
+        },
+        {
+          cls: "term-user",
+          text: "You > It's 1am before my DSAI deadline. Check why my GPA predictor gives 4.30 for zero sleep, fix it, and run a sanity check.",
+        },
       ],
-      status: "Step 0/4 — Request submitted to HelenCode. Click 'Next step' to watch the ReAct loop.",
+      status: "Turn started — click 'Next step' to follow HelenMe's ReAct loop.",
     },
     {
       lines: [
         { cls: "term-step", text: "--- Step 1 ---" },
-        { cls: "term-think", text: "💭 [Thinking]\nI should inspect the workspace first before writing any tests." },
+        {
+          cls: "term-think",
+          text: "💭 [Thinking]\nLate-night debugging rule #1: inspect the workspace first instead of guessing.",
+        },
         { cls: "term-tool", text: "🔧 [Tool Call] list_files({})" },
-        { cls: "term-result", text: "📥 [Tool Result]\nagent.py" },
+        {
+          cls: "term-result",
+          text: "📥 [Tool Result]\ngpa_sim.py\nnotes_dsai1202.md\nmilk_tea_budget.csv",
+        },
       ],
-      status: "Step 1/4 — Listed workspace files (automatically skipping .git, __pycache__, node_modules).",
+      status: "Step 1 — Listed workspace files (skipping .git, node_modules, __pycache__).",
     },
     {
       lines: [
         { cls: "term-step", text: "--- Step 2 ---" },
-        { cls: "term-think", text: "💭 [Thinking]\nLet me read agent.py to inspect safe_path() behavior and error messages." },
-        { cls: "term-tool", text: "🔧 [Tool Call] read_file({'path': 'agent.py'})" },
-        { cls: "term-result", text: "📥 [Tool Result]\ndef safe_path(path_str: str) -> Path:\n    target = (WORKDIR / path_str).resolve()\n    if WORKDIR not in target.parents and target != WORKDIR:\n        raise ValueError(f\"Access outside working directory is not allowed: {path_str}\")\n    return target" },
+        {
+          cls: "term-think",
+          text: "💭 [Thinking]\nLet's read gpa_sim.py and see how zero sleep somehow earns a Dean's List.",
+        },
+        { cls: "term-tool", text: "🔧 [Tool Call] read_file({'path': 'gpa_sim.py'})" },
+        {
+          cls: "term-result",
+          text:
+            "📥 [Tool Result]\n" +
+            "def predict_gpa(study_hrs: float, sleep_hrs: float) -> float:\n" +
+            "    # TODO: admit that stress exists\n" +
+            "    focus = 1.0 if sleep_hrs == 0 else min(1.0, sleep_hrs / 7.5)\n" +
+            "    return round(min(4.3, 2.5 + study_hrs * 0.25 * focus), 2)",
+        },
       ],
-      status: "Step 2/4 — Read agent.py through safe_path() workspace jail.",
+      status: "Step 2 — Inspected gpa_sim.py inside the safe_path() workspace jail.",
     },
     {
       lines: [
         { cls: "term-step", text: "--- Step 3 ---" },
-        { cls: "term-think", text: "💭 [Thinking]\nsafe_path() blocks directory traversal like '../etc/passwd'. I'll write test_safe_path.py next." },
-        { cls: "term-tool", text: "🔧 [Tool Call] write_file({'path': 'test_safe_path.py', 'content': 'import pytest\\nfrom agent import safe_path...'})" },
-        { cls: "term-warn", text: "⚠️  About to write file: test_safe_path.py" },
+        {
+          cls: "term-think",
+          text: "💭 [Thinking]\nFound the culprit: sleep_hrs == 0 sets focus = 1.0 instead of a fatigue penalty. I'll patch gpa_sim.py so pulling an all-nighter doesn't magically mint a 4.30.",
+        },
+        {
+          cls: "term-tool",
+          text: "🔧 [Tool Call] write_file({'path': 'gpa_sim.py', 'content': 'def predict_gpa(study_hrs, sleep_hrs): ...'})",
+        },
+        { cls: "term-warn", text: "⚠️  About to write file: gpa_sim.py" },
       ],
       confirm: {
         question: "Allow? (y/n):",
@@ -51,15 +84,28 @@
           {
             lines: [
               { cls: "term-user", text: "Allow? (y/n): y" },
-              { cls: "term-result", text: "📥 [Tool Result]\nWrote test_safe_path.py" },
+              { cls: "term-result", text: "📥 [Tool Result]\nWrote gpa_sim.py" },
               { cls: "term-step", text: "--- Step 4 ---" },
-              { cls: "term-tool", text: "🔧 [Tool Call] run_command({'command': 'pytest -q'})" },
-              { cls: "term-warn", text: "⚠️  About to run command: pytest -q" },
+              {
+                cls: "term-think",
+                text: "💭 [Thinking]\nNow run a quick sanity check comparing 0h vs 7h of sleep.",
+              },
+              {
+                cls: "term-tool",
+                text: "🔧 [Tool Call] run_command({'command': 'python3 -c \"from gpa_sim import predict_gpa; print(predict_gpa(8, 0), predict_gpa(8, 7))\"'})",
+              },
+              {
+                cls: "term-warn",
+                text: "⚠️  About to run command: python3 -c \"from gpa_sim import predict_gpa; print(predict_gpa(8, 0), predict_gpa(8, 7))\"",
+              },
               { cls: "term-user", text: "Allow? (y/n): y" },
-              { cls: "term-result", text: "📥 [Tool Result]\nExit code: 0\n2 passed in 0.04s" },
-              { cls: "term-ai", text: "AI > Added test_safe_path.py covering valid relative paths and '../' traversal blocking. Both tests passed." },
+              { cls: "term-result", text: "📥 [Tool Result]\nExit code: 0\n3.1  4.25" },
+              {
+                cls: "term-ai",
+                text: "HelenMe > Patched gpa_sim.py. Zero sleep now predicts 3.10 instead of 4.30; seven hours lands at 4.25. Data science verdict: go to sleep.",
+              },
             ],
-            status: "Done — Approved write & test execution. Click 'Replay' to try denying instead.",
+            status: "Done — Approved edit & sanity check. Click 'Replay' to try denying instead.",
           },
         ],
         onDeny: [
@@ -68,13 +114,16 @@
               { cls: "term-denied", text: "Allow? (y/n): n" },
               { cls: "term-result", text: "📥 [Tool Result]\nUser denied write" },
               { cls: "term-step", text: "--- Step 4 ---" },
-              { cls: "term-ai", text: "AI > Understood — I didn't create test_safe_path.py. Let me know if you'd like me to print the test code here instead." },
+              {
+                cls: "term-ai",
+                text: "HelenMe > Fair enough — left gpa_sim.py untouched. Your zero-sleep 4.30 prophecy lives another night. Say the word if you just want the diff printed here.",
+              },
             ],
-            status: "Done — Human-in-the-loop guardrail stopped the file write cleanly. Click 'Replay' to try allowing.",
+            status: "Done — Human-in-the-loop gate stopped the write cleanly. Click 'Replay' to try allowing.",
           },
         ],
       },
-      status: "Step 3/4 — Paused at human-in-the-loop safety gate. Choose Allow (y) or Deny (n).",
+      status: "Step 3 — Paused at y/n confirmation gate. Choose Allow (y) or Deny (n).",
     },
   ];
 
@@ -130,7 +179,6 @@
     activeConfirm = null;
     promptBar.hidden = true;
     nextBtn.disabled = false;
-    // Show opening banner + prompt + Step 1 immediately so the terminal looks alive on first view
     runNextStep();
     runNextStep();
   }

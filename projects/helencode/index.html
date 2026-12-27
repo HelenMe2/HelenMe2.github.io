@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HelenCode — HelenMe</title>
+  <title>HelenMe CLI — HelenMe</title>
   <meta
     name="description"
-    content="HelenCode (my-opencode): a self-built local LLM coding agent in Python with a ReAct tool-calling loop, workspace path jail, and human-in-the-loop safety prompts."
+    content="HelenMe (my-opencode): a self-built local LLM coding agent in Python with an unbounded ReAct tool-calling loop, loop/error circuit breakers, workspace path jail, and y/n safety prompts."
   />
 
   <link
@@ -49,10 +49,10 @@
     <section class="hero container project-hero">
       <div class="hero-content">
         <p class="eyebrow">my-opencode · Local LLM Coding Agent</p>
-        <h1 class="hero-title">HelenCode</h1>
+        <h1 class="hero-title">HelenMe</h1>
         <p class="hero-tagline">
-          A self-built terminal coding assistant in 159 lines of Python — running a
-          ReAct tool-calling loop against local <code>qwen/qwen3.5-9b</code>.
+          A self-built terminal coding assistant in 200 lines of Python — running an
+          unbounded ReAct tool-calling loop against local <code>qwen/qwen3.5-9b</code>.
         </p>
 
         <div class="tag-row" aria-label="Tech stack">
@@ -60,7 +60,7 @@
           <span class="tag">OpenAI SDK</span>
           <span class="tag">qwen/qwen3.5-9b</span>
           <span class="tag">BionicGPT (Local)</span>
-          <span class="tag">ReAct Loop</span>
+          <span class="tag">Unbounded ReAct</span>
         </div>
 
         <div class="hero-actions">
@@ -80,19 +80,20 @@
 
         <div class="section-body">
           <p class="body-copy demo-intro">
-            Step through a real HelenCode session. When the agent requests a file write
-            or shell command, choose <strong>Allow (y)</strong> or <strong>Deny (n)</strong>
-            to see the safety guardrail in action.
+            Step through a 1 a.m. PolyU DSAI debugging conversation between the user and
+            <strong>HelenMe</strong>. When HelenMe asks to edit a file, pick
+            <strong>Allow (y)</strong> or <strong>Deny (n)</strong> to test the
+            human-in-the-loop guardrail.
           </p>
 
-          <div class="terminal-window" role="region" aria-label="HelenCode interactive CLI demo">
+          <div class="terminal-window" role="region" aria-label="HelenMe interactive CLI demo">
             <div class="terminal-bar">
               <div class="terminal-dots" aria-hidden="true">
                 <span class="dot dot-red"></span>
                 <span class="dot dot-yellow"></span>
                 <span class="dot dot-green"></span>
               </div>
-              <span class="terminal-title">helencode — python3 agent.py</span>
+              <span class="terminal-title">helenme — python3 agent.py</span>
               <div class="terminal-controls">
                 <button type="button" class="term-btn" id="demo-next">Next step</button>
                 <button type="button" class="term-btn term-btn-ghost" id="demo-replay">Replay</button>
@@ -115,7 +116,7 @@
           </div>
 
           <p class="demo-caption" id="demo-status">
-            Showing simulated output matching <code>agent.py</code> CLI format.
+            Simulated CLI session matching <code>agent.py</code>.
           </p>
         </div>
       </div>
@@ -134,7 +135,7 @@
               class="arch-svg"
               viewBox="0 0 760 290"
               role="img"
-              aria-label="HelenCode architecture diagram: Terminal CLI sends user prompt to a 15-step ReAct Agent Loop, which calls a local OpenAI-compatible BionicGPT server serving qwen/qwen3.5-9b and invokes workspace-jailed tools guarded by safe_path and y/n confirmation."
+              aria-label="HelenMe architecture diagram: Terminal CLI sends user prompt to an unbounded ReAct Agent Loop with repeated-call and consecutive-error circuit breakers, calling a local BionicGPT server serving qwen/qwen3.5-9b and invoking workspace-jailed tools guarded by safe_path and y/n confirmation."
             >
               <defs>
                 <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -149,7 +150,7 @@
               <rect x="16" y="88" width="150" height="96" rx="10" fill="#faf9f6" stroke="#cfc9be" stroke-width="1.25" />
               <text x="91" y="116" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#78716c">TERMINAL CLI</text>
               <text x="91" y="140" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="16" font-weight="500" fill="#171717">You &gt; prompt</text>
-              <text x="91" y="162" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#57534e">Reasoning &amp; results</text>
+              <text x="91" y="162" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#57534e">Reasoning &amp; Ctrl+C safe</text>
 
               <!-- Arrow CLI -> Loop -->
               <line x1="166" y1="136" x2="212" y2="136" stroke="#57534e" stroke-width="1.35" marker-end="url(#arrow)" />
@@ -157,9 +158,9 @@
               <!-- Node 2: ReAct Loop -->
               <rect x="216" y="66" width="220" height="140" rx="12" fill="#ffffff" stroke="#1e3a5f" stroke-width="1.6" />
               <text x="326" y="94" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#1e3a5f">AGENT.PY · REACT LOOP</text>
-              <text x="326" y="120" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="17" font-weight="500" fill="#171717">Up to 15 Steps / Turn</text>
-              <text x="326" y="146" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" fill="#57534e">1. Stream reasoning &amp; message</text>
-              <text x="326" y="166" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" fill="#57534e">2. Dispatch JSON tool_calls</text>
+              <text x="326" y="120" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="17" font-weight="500" fill="#171717">Unbounded Steps</text>
+              <text x="326" y="146" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" fill="#57534e">1. Stream reasoning &amp; tool_calls</text>
+              <text x="326" y="166" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" fill="#57534e">2. Loop &amp; error breakers (3×)</text>
               <text x="326" y="186" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" fill="#57534e">3. Append tool result → repeat</text>
 
               <!-- Arrows Loop <-> Local LLM -->
@@ -188,10 +189,20 @@
 
           <div class="feature-grid">
             <article class="feature-item">
-              <h3>ReAct Tool Loop</h3>
+              <h3>Unbounded ReAct Loop</h3>
               <p>
-                Runs up to 15 reasoning-and-action steps per user turn, printing
-                <code>reasoning_content</code>, tool arguments, and truncated results.
+                No hard step cap — keeps reasoning and calling tools until the task is
+                finished, printing <code>reasoning_content</code> and truncated outputs
+                every step.
+              </p>
+            </article>
+
+            <article class="feature-item">
+              <h3>Loop &amp; Error Breakers</h3>
+              <p>
+                Pauses with <code>Continue anyway? (y/n)</code> after 3 identical tool
+                calls or 3 consecutive errors, while <code>Ctrl+C</code> safely returns
+                to the prompt.
               </p>
             </article>
 
@@ -204,18 +215,11 @@
             </article>
 
             <article class="feature-item">
-              <h3>Human-in-the-Loop</h3>
+              <h3>Human-in-the-Loop &amp; Local</h3>
               <p>
-                Mutating operations (<code>write_file</code> and <code>run_command</code>)
-                pause for an explicit <code>Allow? (y/n)</code> confirmation.
-              </p>
-            </article>
-
-            <article class="feature-item">
-              <h3>Local-First &amp; Portable</h3>
-              <p>
-                Built on the standard <code>openai</code> Python client — swap models or
-                local servers anytime via <code>LLM_BASE_URL</code> and <code>LLM_MODEL</code>.
+                Mutating tools (<code>write_file</code>, <code>run_command</code>) require
+                explicit <code>y/n</code> approval, running fully local via
+                <code>LLM_BASE_URL</code> and <code>LLM_MODEL</code>.
               </p>
             </article>
           </div>
@@ -253,7 +257,7 @@ python3 agent.py</code></pre>
 
           <details class="cert-card source-disclosure">
             <summary class="cert-summary">
-              <span class="cert-title">Inspect <code>agent.py</code> (159 lines)</span>
+              <span class="cert-title">Inspect <code>agent.py</code> (200 lines)</span>
               <span class="cert-toggle" aria-hidden="true"></span>
             </summary>
 
@@ -270,6 +274,9 @@ MODEL = os.environ.get("LLM_MODEL", "qwen/qwen3.5-9b")
 
 client = OpenAI(api_key=API_KEY, base_url=BASE_URL)
 WORKDIR = Path.cwd().resolve()
+
+MAX_CONSECUTIVE_ERRORS = 3
+MAX_REPEATED_CALLS = 3
 
 
 def safe_path(path_str: str) -&gt; Path:
@@ -330,7 +337,8 @@ TOOLS = [
 ]
 
 
-def execute_tool(name: str, args: dict) -&gt; str:
+def execute_tool(name: str, args: dict) -&gt; tuple[str, bool]:
+    """Returns (output_text, is_error)."""
     try:
         if name == "list_files":
             files = [
@@ -338,81 +346,118 @@ def execute_tool(name: str, args: dict) -&gt; str:
                 for p in WORKDIR.rglob("*")
                 if p.is_file() and not any(x in {".git", "node_modules", "__pycache__"} for x in p.parts)
             ]
-            return "\n".join(files[:200]) or "Directory is empty"
+            return "\n".join(files[:200]) or "Directory is empty", False
         elif name == "read_file":
-            return safe_path(args["path"]).read_text(encoding="utf-8", errors="replace")[:12000]
+            return safe_path(args["path"]).read_text(encoding="utf-8", errors="replace")[:12000], False
         elif name == "write_file":
             p = safe_path(args["path"])
             print(f"\n⚠️  About to write file: {p.relative_to(WORKDIR)}")
             if input("Allow? (y/n): ").strip().lower() != "y":
-                return "User denied write"
+                return "User denied write", False
             p.parent.mkdir(parents=True, exist_ok=True)
             p.write_text(args["content"], encoding="utf-8")
-            return f"Wrote {args['path']}"
+            return f"Wrote {args['path']}", False
         elif name == "run_command":
             cmd = args["command"]
             print(f"\n⚠️  About to run command: {cmd}")
             if input("Allow? (y/n): ").strip().lower() != "y":
-                return "User denied command"
+                return "User denied command", False
             res = subprocess.run(cmd, shell=True, cwd=WORKDIR, capture_output=True, text=True, timeout=60)
-            return f"Exit code: {res.returncode}\n{(res.stdout + res.stderr).strip()[:8000]}"
-        return f"Unknown tool: {name}"
+            out = (res.stdout + res.stderr).strip()[:8000]
+            return f"Exit code: {res.returncode}\n{out}", res.returncode != 0
+        return f"Unknown tool: {name}", True
     except Exception as e:
-        return f"Error: {e}"
+        return f"Error: {e}", True
 
 
 def main():
-    print(f"🤖 HelenCode started! Model: {MODEL}")
+    print(f"🤖 HelenMe started! Model: {MODEL}")
     print(f"Working directory: {WORKDIR}")
+    print("No hard step limit — stops only on repeated loops, repeated errors, or Ctrl+C.")
     print("Type your request ('exit' to quit):\n")
     messages = [
         {
             "role": "system",
             "content": (
-                f"You are HelenCode, a local terminal coding assistant in {WORKDIR}. "
+                f"You are HelenMe, a local terminal coding assistant in {WORKDIR}. "
                 "Before answering or calling a tool, briefly explain your step-by-step reasoning. "
                 "Inspect files first before editing."
             ),
         }
     ]
     while True:
-        user_input = input("You &gt; ").strip()
+        try:
+            user_input = input("You &gt; ").strip()
+        except (KeyboardInterrupt, EOFError):
+            print("\nExiting.")
+            break
         if user_input.lower() in {"exit", "quit"}:
             break
         if not user_input:
             continue
         messages.append({"role": "user", "content": user_input})
 
-        for step in range(1, 16):
-            print(f"\n--- Step {step} ---")
-            resp = client.chat.completions.create(model=MODEL, messages=messages, tools=TOOLS)
-            msg = resp.choices[0].message
-            msg_dict = msg.model_dump(exclude_none=True)
+        step = 0
+        consecutive_errors = 0
+        recent_calls = []
 
-            reasoning = msg_dict.get("reasoning_content") or msg_dict.get("reasoning")
-            if reasoning:
-                print(f"💭 [Thinking]\n{reasoning}\n")
+        try:
+            while True:
+                step += 1
+                print(f"\n--- Step {step} ---")
+                resp = client.chat.completions.create(model=MODEL, messages=messages, tools=TOOLS)
+                msg = resp.choices[0].message
+                msg_dict = msg.model_dump(exclude_none=True)
 
-            if msg.content:
-                label = "AI" if not msg.tool_calls else "💭 [AI Thought]"
-                print(f"{label} &gt; {msg.content}\n")
+                reasoning = msg_dict.get("reasoning_content") or msg_dict.get("reasoning")
+                if reasoning:
+                    print(f"💭 [Thinking]\n{reasoning}\n")
 
-            msg_dict.pop("reasoning_content", None)
-            msg_dict.pop("reasoning", None)
-            messages.append(msg_dict)
+                if msg.content:
+                    label = "HelenMe" if not msg.tool_calls else "💭 [HelenMe Thought]"
+                    print(f"{label} &gt; {msg.content}\n")
 
-            if not msg.tool_calls:
-                break
+                msg_dict.pop("reasoning_content", None)
+                msg_dict.pop("reasoning", None)
+                messages.append(msg_dict)
 
-            for tc in msg.tool_calls:
-                args = json.loads(tc.function.arguments or "{}")
-                print(f"🔧 [Tool Call] {tc.function.name}({args})")
-                result = execute_tool(tc.function.name, args)
-                preview = result if len(result) &lt;= 1000 else result[:1000] + "\n... (truncated)"
-                print(f"📥 [Tool Result]\n{preview}\n")
-                messages.append({"role": "tool", "tool_call_id": tc.id, "content": result})
-        else:
-            print("\n⚠️ Max tool steps (15) reached.\n")
+                if not msg.tool_calls:
+                    break
+
+                stop_turn = False
+                for tc in msg.tool_calls:
+                    args = json.loads(tc.function.arguments or "{}")
+                    signature = (tc.function.name, json.dumps(args, sort_keys=True))
+                    recent_calls.append(signature)
+                    if len(recent_calls) &gt; MAX_REPEATED_CALLS:
+                        recent_calls.pop(0)
+
+                    print(f"🔧 [Tool Call] {tc.function.name}({args})")
+                    result, is_error = execute_tool(tc.function.name, args)
+                    preview = result if len(result) &lt;= 1000 else result[:1000] + "\n... (truncated)"
+                    print(f"📥 [Tool Result]\n{preview}\n")
+                    messages.append({"role": "tool", "tool_call_id": tc.id, "content": result})
+
+                    consecutive_errors = consecutive_errors + 1 if is_error else 0
+
+                    if len(recent_calls) == MAX_REPEATED_CALLS and len(set(recent_calls)) == 1:
+                        print(f"\n⚠️  Same tool call repeated {MAX_REPEATED_CALLS} times in a row. Pausing turn.")
+                        if input("Continue anyway? (y/n): ").strip().lower() != "y":
+                            stop_turn = True
+                            break
+                        recent_calls.clear()
+
+                    if consecutive_errors &gt;= MAX_CONSECUTIVE_ERRORS:
+                        print(f"\n⚠️  {consecutive_errors} consecutive tool errors. Pausing turn.")
+                        if input("Continue anyway? (y/n): ").strip().lower() != "y":
+                            stop_turn = True
+                            break
+                        consecutive_errors = 0
+
+                if stop_turn:
+                    break
+        except KeyboardInterrupt:
+            print("\n⏸️  Interrupted. Returning to prompt.\n")
 
 
 if __name__ == "__main__":
