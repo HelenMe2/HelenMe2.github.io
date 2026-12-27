@@ -24,7 +24,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -41,6 +41,7 @@
         <a href="#about">About</a>
         <a href="#work">Work</a>
         <a href="#certifications">Certifications</a>
+        <a href="#helenphotos">HelenPhotos</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
@@ -288,6 +289,51 @@
               </div>
             </div>
           </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- HelenPhotos Section -->
+    <section id="helenphotos" class="section container">
+      <div class="section-grid reveal">
+        <div class="section-label">
+          <h2>HelenPhotos</h2>
+        </div>
+
+        <div class="section-body">
+          <div class="photo-grid">
+            <details class="photo-card">
+              <summary class="photo-summary">
+                <div class="photo-summary-text">
+                  <span class="photo-title">Afterglow</span>
+                  <time class="photo-time" datetime="2026-12-27T17:19">Dec 27, 2026 · 5:19 PM</time>
+                </div>
+                <span class="cert-toggle" aria-hidden="true"></span>
+              </summary>
+
+              <div class="photo-details">
+                <button
+                  type="button"
+                  class="photo-frame"
+                  data-lightbox-src="photos/afterglow.jpg"
+                  data-lightbox-alt="Afterglow — photographed Dec 27, 2026 at 5:19 PM"
+                  aria-label="View Afterglow in full resolution"
+                >
+                  <img
+                    src="photos/afterglow.jpg"
+                    alt="Afterglow — golden sunset over Victoria Harbour"
+                    width="2000"
+                    height="1324"
+                    decoding="async"
+                  />
+                </button>
+              </div>
+            </details>
+
+            <!--
+              Add more photographs by duplicating the <details class="photo-card"> block above.
+            -->
+          </div>
         </div>
       </div>
     </section>
