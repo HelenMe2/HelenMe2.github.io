@@ -34,7 +34,41 @@
 
 /* Interactive Terminal */
 .demo-intro {
-  margin-bottom: 20px;
+  margin-bottom: 16px;
+}
+
+.scene-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.scene-tab {
+  appearance: none;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  transition:
+    background-color var(--transition),
+    border-color var(--transition),
+    color var(--transition);
+}
+
+.scene-tab:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.scene-tab.is-active {
+  background-color: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
 }
 
 .terminal-window {
@@ -222,57 +256,20 @@
   font-size: 0.88em;
 }
 
-/* Architecture Diagram & Features */
-.diagram-card {
-  background-color: var(--surface);
+/* Unified Mindmap Architecture */
+.mindmap-card {
+  background-color: var(--bg);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 20px;
-  margin-bottom: 24px;
+  border-radius: 14px;
+  padding: 20px 18px;
   overflow-x: auto;
 }
 
-.arch-svg {
+.mindmap-svg {
   width: 100%;
-  min-width: 580px;
+  min-width: 600px;
   height: auto;
   display: block;
-}
-
-.feature-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.feature-item {
-  background-color: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 20px 22px;
-}
-
-.feature-item h3 {
-  margin: 0 0 8px;
-  font-family: var(--font-serif);
-  font-size: 1.18rem;
-  font-weight: 500;
-  color: var(--ink);
-}
-
-.feature-item p {
-  margin: 0;
-  font-size: 0.92rem;
-  color: var(--ink-secondary);
-}
-
-.feature-item code {
-  font-family: var(--font-mono);
-  font-size: 0.84em;
-  background-color: var(--surface-subtle);
-  padding: 1px 5px;
-  border-radius: 4px;
-  color: var(--ink);
 }
 
 /* Quick Start & Source Code */
@@ -325,10 +322,6 @@
   .project-hero {
     padding-top: 56px;
     padding-bottom: 48px;
-  }
-
-  .feature-grid {
-    grid-template-columns: 1fr;
   }
 
   .terminal-bar {

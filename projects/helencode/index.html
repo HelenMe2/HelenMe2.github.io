@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HelenMe CLI — HelenMe</title>
+  <title>HelenShe — HelenMe</title>
   <meta
     name="description"
-    content="HelenMe (my-opencode): a self-built local LLM coding agent in Python with an unbounded ReAct tool-calling loop, loop/error circuit breakers, workspace path jail, and y/n safety prompts."
+    content="HelenShe: personal local LLM coding agent in 200 lines of Python — unbounded ReAct loop, workspace path jail, and y/n guardrails."
   />
 
   <link
@@ -23,7 +23,7 @@
   />
 
   <link rel="stylesheet" href="../../styles.css" />
-  <link rel="stylesheet" href="project.css" />
+  <link rel="stylesheet" href="project.css?v=3" />
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -48,25 +48,24 @@
     <!-- Hero -->
     <section class="hero container project-hero">
       <div class="hero-content">
-        <p class="eyebrow">my-opencode · Local LLM Coding Agent</p>
-        <h1 class="hero-title">HelenMe</h1>
+        <p class="eyebrow">Agent of HelenMe · Local LLM CLI</p>
+        <h1 class="hero-title">HelenShe</h1>
         <p class="hero-tagline">
-          A self-built terminal coding assistant in 200 lines of Python — running an
-          unbounded ReAct tool-calling loop against local <code>qwen/qwen3.5-9b</code>.
+          Local coding agent in 200 lines of Python — powered by <code>qwen/qwen3.5-9b</code>.
         </p>
 
         <div class="tag-row" aria-label="Tech stack">
           <span class="tag">Python</span>
           <span class="tag">OpenAI SDK</span>
           <span class="tag">qwen/qwen3.5-9b</span>
-          <span class="tag">BionicGPT (Local)</span>
+          <span class="tag">BionicGPT</span>
           <span class="tag">Unbounded ReAct</span>
         </div>
 
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#demo">Try Terminal Demo</a>
+          <a class="btn btn-primary" href="#demo">Demo</a>
           <a class="btn btn-secondary" href="#architecture">Architecture</a>
-          <a class="btn btn-ghost" href="#code">View agent.py</a>
+          <a class="btn btn-ghost" href="#code">agent.py</a>
         </div>
       </div>
     </section>
@@ -75,25 +74,27 @@
     <section id="demo" class="section container">
       <div class="section-grid">
         <div class="section-label">
-          <h2>Interactive Demo</h2>
+          <h2>Demo</h2>
         </div>
 
         <div class="section-body">
-          <p class="body-copy demo-intro">
-            Step through a 1 a.m. PolyU DSAI debugging conversation between the user and
-            <strong>HelenMe</strong>. When HelenMe asks to edit a file, pick
-            <strong>Allow (y)</strong> or <strong>Deny (n)</strong> to test the
-            human-in-the-loop guardrail.
-          </p>
+          <div class="scene-tabs" role="tablist" aria-label="Demo scenes">
+            <button type="button" class="scene-tab is-active" role="tab" aria-selected="true" data-scene="fireworks">
+              12.31 Fireworks
+            </button>
+            <button type="button" class="scene-tab" role="tab" aria-selected="false" data-scene="chengdu">
+              Hung Hom → Chengdu
+            </button>
+          </div>
 
-          <div class="terminal-window" role="region" aria-label="HelenMe interactive CLI demo">
+          <div class="terminal-window" role="region" aria-label="HelenShe interactive CLI demo">
             <div class="terminal-bar">
               <div class="terminal-dots" aria-hidden="true">
                 <span class="dot dot-red"></span>
                 <span class="dot dot-yellow"></span>
                 <span class="dot dot-green"></span>
               </div>
-              <span class="terminal-title">helenme — python3 agent.py</span>
+              <span class="terminal-title">helenshe — python3 agent.py</span>
               <div class="terminal-controls">
                 <button type="button" class="term-btn" id="demo-next">Next step</button>
                 <button type="button" class="term-btn term-btn-ghost" id="demo-replay">Replay</button>
@@ -115,14 +116,12 @@
             </div>
           </div>
 
-          <p class="demo-caption" id="demo-status">
-            Simulated CLI session matching <code>agent.py</code>.
-          </p>
+          <p class="demo-caption" id="demo-status"></p>
         </div>
       </div>
     </section>
 
-    <!-- Architecture Diagram -->
+    <!-- Unified Mindmap Architecture -->
     <section id="architecture" class="section container">
       <div class="section-grid">
         <div class="section-label">
@@ -130,98 +129,70 @@
         </div>
 
         <div class="section-body">
-          <div class="diagram-card">
+          <div class="mindmap-card">
             <svg
-              class="arch-svg"
-              viewBox="0 0 760 290"
+              class="mindmap-svg"
+              viewBox="0 0 820 380"
               role="img"
-              aria-label="HelenMe architecture diagram: Terminal CLI sends user prompt to an unbounded ReAct Agent Loop with repeated-call and consecutive-error circuit breakers, calling a local BionicGPT server serving qwen/qwen3.5-9b and invoking workspace-jailed tools guarded by safe_path and y/n confirmation."
+              aria-label="HelenShe mindmap architecture: central HelenShe agent.py hub branching into ReAct Loop, Local LLM, 4 Tools, and Guardrails."
             >
-              <defs>
-                <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                  <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#57534e" />
-                </marker>
-                <marker id="arrow-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                  <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#1e3a5f" />
-                </marker>
-              </defs>
+              <!-- Curved Mindmap Branches -->
+              <g fill="none" stroke="#cfc9be" stroke-width="1.6">
+                <path d="M 326 174 C 294 174, 294 94, 264 94" />
+                <path d="M 326 206 C 294 206, 294 286, 264 286" />
+                <path d="M 494 174 C 526 174, 526 94, 556 94" />
+                <path d="M 494 206 C 526 206, 526 286, 556 286" />
+              </g>
 
-              <!-- Node 1: CLI -->
-              <rect x="16" y="88" width="150" height="96" rx="10" fill="#faf9f6" stroke="#cfc9be" stroke-width="1.25" />
-              <text x="91" y="116" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#78716c">TERMINAL CLI</text>
-              <text x="91" y="140" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="16" font-weight="500" fill="#171717">You &gt; prompt</text>
-              <text x="91" y="162" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#57534e">Reasoning &amp; Ctrl+C safe</text>
+              <!-- Branch Anchor Dots -->
+              <g fill="#1e3a5f">
+                <circle cx="264" cy="94" r="3.5" />
+                <circle cx="264" cy="286" r="3.5" />
+                <circle cx="556" cy="94" r="3.5" />
+                <circle cx="556" cy="286" r="3.5" />
+              </g>
 
-              <!-- Arrow CLI -> Loop -->
-              <line x1="166" y1="136" x2="212" y2="136" stroke="#57534e" stroke-width="1.35" marker-end="url(#arrow)" />
+              <!-- Center Hub -->
+              <rect x="326" y="146" width="168" height="88" rx="16" fill="#171717" />
+              <text x="410" y="186" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="24" font-weight="500" fill="#faf9f6">HelenShe</text>
+              <text x="410" y="210" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#a8a29e">agent.py · 200 lines</text>
 
-              <!-- Node 2: ReAct Loop -->
-              <rect x="216" y="66" width="220" height="140" rx="12" fill="#ffffff" stroke="#1e3a5f" stroke-width="1.6" />
-              <text x="326" y="94" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#1e3a5f">AGENT.PY · REACT LOOP</text>
-              <text x="326" y="120" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="17" font-weight="500" fill="#171717">Unbounded Steps</text>
-              <text x="326" y="146" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" fill="#57534e">1. Stream reasoning &amp; tool_calls</text>
-              <text x="326" y="166" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" fill="#57534e">2. Loop &amp; error breakers (3×)</text>
-              <text x="326" y="186" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" fill="#57534e">3. Append tool result → repeat</text>
+              <!-- Branch 1: Top-Left (ReAct Loop) -->
+              <rect x="16" y="20" width="248" height="148" rx="14" fill="#ffffff" stroke="#e6e2da" stroke-width="1.25" />
+              <text x="36" y="52" font-family="Newsreader, Georgia, serif" font-size="18" font-weight="500" fill="#171717">ReAct Loop</text>
+              <text x="244" y="50" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#1e3a5f">LOOP</text>
+              <line x1="36" y1="64" x2="244" y2="64" stroke="#f0ede7" stroke-width="1" />
+              <text x="36" y="90" font-family="Inter, sans-serif" font-size="12.5" fill="#57534e">· Unbounded steps</text>
+              <text x="36" y="116" font-family="Inter, sans-serif" font-size="12.5" fill="#57534e">· 3× repeat / error pause</text>
+              <text x="36" y="142" font-family="Inter, sans-serif" font-size="12.5" fill="#57534e">· Ctrl+C safe return</text>
 
-              <!-- Arrows Loop <-> Local LLM -->
-              <path d="M 436 108 L 516 74" fill="none" stroke="#1e3a5f" stroke-width="1.35" marker-end="url(#arrow-accent)" marker-start="url(#arrow-accent)" />
-              <text x="476" y="75" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#1e3a5f">/v1/chat</text>
+              <!-- Branch 2: Bottom-Left (Local LLM) -->
+              <rect x="16" y="212" width="248" height="148" rx="14" fill="#ffffff" stroke="#e6e2da" stroke-width="1.25" />
+              <text x="36" y="244" font-family="Newsreader, Georgia, serif" font-size="18" font-weight="500" fill="#171717">Local LLM</text>
+              <text x="244" y="242" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#1e3a5f">MODEL</text>
+              <line x1="36" y1="256" x2="244" y2="256" stroke="#f0ede7" stroke-width="1" />
+              <text x="36" y="282" font-family="JetBrains Mono, monospace" font-size="12" fill="#57534e">· qwen/qwen3.5-9b</text>
+              <text x="36" y="308" font-family="JetBrains Mono, monospace" font-size="12" fill="#57534e">· BionicGPT · :1235/v1</text>
+              <text x="36" y="334" font-family="Inter, sans-serif" font-size="12.5" fill="#57534e">· OpenAI Python SDK</text>
 
-              <!-- Node 3: Local LLM -->
-              <rect x="520" y="20" width="224" height="102" rx="10" fill="#faf9f6" stroke="#cfc9be" stroke-width="1.25" />
-              <text x="632" y="46" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#78716c">LOCAL RUNTIME</text>
-              <text x="632" y="70" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="16" font-weight="500" fill="#171717">BionicGPT Server</text>
-              <text x="632" y="92" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#1e3a5f">qwen/qwen3.5-9b</text>
-              <text x="632" y="110" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#78716c">127.0.0.1:1235/v1</text>
+              <!-- Branch 3: Top-Right (4 Tools) -->
+              <rect x="556" y="20" width="248" height="148" rx="14" fill="#ffffff" stroke="#e6e2da" stroke-width="1.25" />
+              <text x="576" y="52" font-family="Newsreader, Georgia, serif" font-size="18" font-weight="500" fill="#171717">4 Tools</text>
+              <text x="784" y="50" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#1e3a5f">ACTIONS</text>
+              <line x1="576" y1="64" x2="784" y2="64" stroke="#f0ede7" stroke-width="1" />
+              <text x="576" y="90" font-family="JetBrains Mono, monospace" font-size="12" fill="#57534e">· list_files · read_file</text>
+              <text x="576" y="116" font-family="JetBrains Mono, monospace" font-size="12" fill="#57534e">· write_file · run_command</text>
+              <text x="576" y="142" font-family="Inter, sans-serif" font-size="12.5" fill="#57534e">· JSON tool_calls</text>
 
-              <!-- Arrows Loop <-> Tools -->
-              <path d="M 436 168 L 516 202" fill="none" stroke="#57534e" stroke-width="1.35" marker-end="url(#arrow)" marker-start="url(#arrow)" />
-              <text x="475" y="206" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#57534e">tools</text>
-
-              <!-- Node 4: Workspace Tools -->
-              <rect x="520" y="152" width="224" height="118" rx="10" fill="#faf9f6" stroke="#cfc9be" stroke-width="1.25" />
-              <text x="632" y="178" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#78716c">WORKSPACE TOOLS</text>
-              <text x="632" y="200" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#171717">list_files · read_file</text>
-              <text x="632" y="220" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#171717">write_file · run_command</text>
-              <text x="632" y="248" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#1e3a5f">safe_path() jail + y/n approval</text>
+              <!-- Branch 4: Bottom-Right (Guardrails) -->
+              <rect x="556" y="212" width="248" height="148" rx="14" fill="#ffffff" stroke="#e6e2da" stroke-width="1.25" />
+              <text x="576" y="244" font-family="Newsreader, Georgia, serif" font-size="18" font-weight="500" fill="#171717">Guardrails</text>
+              <text x="784" y="242" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#1e3a5f">SAFETY</text>
+              <line x1="576" y1="256" x2="784" y2="256" stroke="#f0ede7" stroke-width="1" />
+              <text x="576" y="282" font-family="JetBrains Mono, monospace" font-size="12" fill="#57534e">· safe_path() jail</text>
+              <text x="576" y="308" font-family="Inter, sans-serif" font-size="12.5" fill="#57534e">· y/n write &amp; shell gate</text>
+              <text x="576" y="334" font-family="Inter, sans-serif" font-size="12.5" fill="#57534e">· 60s shell timeout</text>
             </svg>
-          </div>
-
-          <div class="feature-grid">
-            <article class="feature-item">
-              <h3>Unbounded ReAct Loop</h3>
-              <p>
-                No hard step cap — keeps reasoning and calling tools until the task is
-                finished, printing <code>reasoning_content</code> and truncated outputs
-                every step.
-              </p>
-            </article>
-
-            <article class="feature-item">
-              <h3>Loop &amp; Error Breakers</h3>
-              <p>
-                Pauses with <code>Continue anyway? (y/n)</code> after 3 identical tool
-                calls or 3 consecutive errors, while <code>Ctrl+C</code> safely returns
-                to the prompt.
-              </p>
-            </article>
-
-            <article class="feature-item">
-              <h3>Workspace Path Jail</h3>
-              <p>
-                <code>safe_path()</code> resolves every file target against <code>WORKDIR</code>
-                and rejects traversal outside the active project directory.
-              </p>
-            </article>
-
-            <article class="feature-item">
-              <h3>Human-in-the-Loop &amp; Local</h3>
-              <p>
-                Mutating tools (<code>write_file</code>, <code>run_command</code>) require
-                explicit <code>y/n</code> approval, running fully local via
-                <code>LLM_BASE_URL</code> and <code>LLM_MODEL</code>.
-              </p>
-            </article>
           </div>
         </div>
       </div>
@@ -231,13 +202,13 @@
     <section id="code" class="section container">
       <div class="section-grid">
         <div class="section-label">
-          <h2>Run &amp; Source</h2>
+          <h2>Source</h2>
         </div>
 
         <div class="section-body">
           <div class="code-snippet">
             <div class="code-snippet-header">
-              <span>Quick start</span>
+              <span>Run locally</span>
               <button
                 type="button"
                 class="copy-btn"
@@ -257,7 +228,7 @@ python3 agent.py</code></pre>
 
           <details class="cert-card source-disclosure">
             <summary class="cert-summary">
-              <span class="cert-title">Inspect <code>agent.py</code> (200 lines)</span>
+              <span class="cert-title"><code>agent.py</code> (200 lines)</span>
               <span class="cert-toggle" aria-hidden="true"></span>
             </summary>
 
@@ -371,7 +342,7 @@ def execute_tool(name: str, args: dict) -&gt; tuple[str, bool]:
 
 
 def main():
-    print(f"🤖 HelenMe started! Model: {MODEL}")
+    print(f"🤖 HelenShe started! Model: {MODEL}")
     print(f"Working directory: {WORKDIR}")
     print("No hard step limit — stops only on repeated loops, repeated errors, or Ctrl+C.")
     print("Type your request ('exit' to quit):\n")
@@ -379,7 +350,7 @@ def main():
         {
             "role": "system",
             "content": (
-                f"You are HelenMe, a local terminal coding assistant in {WORKDIR}. "
+                f"You are HelenShe, a local terminal coding assistant in {WORKDIR}. "
                 "Before answering or calling a tool, briefly explain your step-by-step reasoning. "
                 "Inspect files first before editing."
             ),
@@ -414,7 +385,7 @@ def main():
                     print(f"💭 [Thinking]\n{reasoning}\n")
 
                 if msg.content:
-                    label = "HelenMe" if not msg.tool_calls else "💭 [HelenMe Thought]"
+                    label = "HelenShe" if not msg.tool_calls else "💭 [HelenShe Thought]"
                     print(f"{label} &gt; {msg.content}\n")
 
                 msg_dict.pop("reasoning_content", None)
@@ -480,6 +451,6 @@ if __name__ == "__main__":
   </footer>
 
   <script src="../../script.js"></script>
-  <script src="demo.js"></script>
+  <script src="demo.js?v=4"></script>
 </body>
 </html>
